@@ -1,0 +1,5 @@
+/* Ocean Glass (approved, unchanged) → admin extension (approved prototype) → self-hosted fonts. */
+@import "../src/styles/tokens.css";
+@import "../src/styles/ocean-glass.css";
+@import "../src/styles/admin.css";
+@import "../src/styles/fonts.css";

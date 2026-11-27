@@ -1,0 +1,11 @@
+/*
+ * Self-hosted Ocean Glass families (next/font downloads them at build time).
+ * Same families and fallback order as tokens.css; only the self-hosted face is
+ * put first. No new fonts are introduced.
+ */
+html:root {
+  --font-ui: var(--og-inter), Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--og-sora), Sora, Inter, system-ui, sans-serif;
+  --font-mono: var(--og-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --font-arabic: var(--og-plex-arabic), "IBM Plex Sans Arabic", var(--og-vazirmatn), Vazirmatn, Inter, sans-serif;
+}

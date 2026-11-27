@@ -1,0 +1,13 @@
+<!-- @dsCard group="Navigation" height=90 -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>body{margin:0;padding:20px;background:var(--bg)}.stage{display:flex;flex-wrap:wrap;gap:12px;align-items:center}</style></head>
+<body><div id="root"></div>
+<script>
+var O = window.OceanGlass, h = React.createElement;
+function Demo() {
+  var s = React.useState('tasks');
+  return h(O.Tabs, {label:'Workforce', value:s[0], onChange:s[1], tabs:[{value:'workers',label:'Workers',count:6},{value:'tasks',label:'Task Center',count:7},{value:'inbox',label:'AI Inbox',count:5},{value:'hist',label:'History'}]});
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script></body></html>

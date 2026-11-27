@@ -1,0 +1,15 @@
+<!-- @dsCard group="Forms" height=150 -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>body{margin:0;padding:20px;background:var(--bg)}.stage{display:flex;flex-wrap:wrap;gap:12px;align-items:center}</style></head>
+<body><div id="root"></div>
+<script>
+var O = window.OceanGlass, h = React.createElement;
+function Demo() {
+  return h('div', {className:'col', style:{gap:10, maxWidth:420}},
+    h(O.Input, {placeholder:'Search library', type:'search', 'aria-label':'Search'}),
+    h(O.Input, {mono:true, readOnly:true, value:'https://reports.example.com/r/7Gk2', 'aria-label':'Share link'}),
+    h(O.Input, {multiline:true, rows:2, defaultValue:'Prioritise German and Arabic markets.', 'aria-label':'Instructions'}));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script></body></html>

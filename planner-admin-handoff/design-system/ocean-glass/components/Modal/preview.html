@@ -1,0 +1,16 @@
+<!-- @dsCard group="Overlays" height=380 -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>body{margin:0;padding:20px;background:var(--bg)}.stage{display:flex;flex-wrap:wrap;gap:12px;align-items:center}</style></head>
+<body><div id="root"></div>
+<script>
+var O = window.OceanGlass, h = React.createElement;
+function Demo() {
+  var s = React.useState(true);
+  return h('div', {style:{position:'relative', height:340, borderRadius:16, overflow:'hidden', border:'1px solid var(--line)'}},
+    h('div', {style:{padding:16}}, h(O.Button, {variant:'danger', onClick:function(){s[1](true)}}, 'Delete workspace')),
+    h(O.Modal, {open:s[0], title:'Delete workspace?', onClose:function(){s[1](false)}, footer:[h(O.Button, {key:'c', onClick:function(){s[1](false)}}, 'Cancel'), h(O.Button, {key:'d', variant:'danger'}, 'Delete permanently')]},
+      h('span', {className:'t2'}, 'This permanently removes content, memory and integrations. It can’t be undone.')));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script></body></html>

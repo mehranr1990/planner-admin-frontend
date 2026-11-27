@@ -1,0 +1,18 @@
+<!-- @dsCard group="Data display" height=260 -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>body{margin:0;padding:20px;background:var(--bg)}.stage{display:flex;flex-wrap:wrap;gap:12px;align-items:center}</style></head>
+<body><div id="root"></div>
+<script>
+var O = window.OceanGlass, h = React.createElement;
+function Demo() {
+  var s = React.useState(2);
+  var rows = [{id:1,t:'Discover German keywords',w:'SEO Research',s:['Running','info'],p:'66%'},{id:2,t:'Draft “Implant aftercare” v3',w:'Content',s:['Waiting for you','warning'],p:'100%'},{id:3,t:'Instagram carousel',w:'Social',s:['Failed','danger'],p:'40%'}];
+  return h(O.DataTable, {selectedId:s[0], onRowClick:function(r){s[1](r.id)}, rows:rows, columns:[
+    {key:'t', label:'Task', render:function(r){return h('b', null, r.t)}},
+    {key:'w', label:'Worker', render:function(r){return h(O.Badge, null, r.w)}},
+    {key:'p', label:'Progress', render:function(r){return h(O.ProgressBar, {value:parseInt(r.p), label:'Progress', style:{width:90}})}},
+    {key:'s', label:'Status', render:function(r){return h(O.Badge, {tone:r.s[1]}, r.s[0])}}]});
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script></body></html>

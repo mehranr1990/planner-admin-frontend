@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean Glass — component demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="components/bundle.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+var O = window.OceanGlass, h = React.createElement;
+function App() {
+  var th = React.useState('dark'), dir = React.useState('ltr'), nav = React.useState('opp'), tab = React.useState('decay'), dr = React.useState(false), toast = React.useState(false);
+  React.useEffect(function () { document.documentElement.setAttribute('data-theme', th[0]); document.documentElement.setAttribute('dir', dir[0]); document.documentElement.lang = dir[0] === 'rtl' ? 'ar' : 'en'; }, [th[0], dir[0]]);
+  var ar = dir[0] === 'rtl';
+  var groups = [{ label: ar ? 'مساحة العمل' : 'Workspace', items: [{ value: 'home', label: ar ? 'نظرة عامة' : 'Overview', icon: 'home' }, { value: 'inbox', label: ar ? 'الوارد' : 'Inbox', icon: 'inbox', badge: '5' }] },
+    { label: ar ? 'الذكاء' : 'Intelligence', items: [{ value: 'opp', label: ar ? 'الفرص' : 'Opportunities', icon: 'trend' }, { value: 'kw', label: ar ? 'الكلمات' : 'Keywords', icon: 'key' }] },
+    { label: ar ? 'الإعدادات' : 'Configure', items: [{ value: 'int', label: ar ? 'التكاملات' : 'Integrations', icon: 'hook' }, { value: 'set', label: ar ? 'الإعدادات' : 'Settings', icon: 'gear' }] }];
+  var rows = [{ id: 1, p: '/blog/all-on-4-recovery', c: '412', d: ['−31%', 'danger'] }, { id: 2, p: '/blog/dental-holiday-checklist', c: '188', d: ['−44%', 'danger'] }, { id: 3, p: '/de/implantate-kosten', c: '96', d: ['−18%', 'warning'] }];
+  return h('div', { className: 'app', style: { position: 'relative' } },
+    h(O.Sidebar, { groups: groups, active: nav[0], onNavigate: nav[1] }),
+    h('main', { className: 'main' },
+      h(O.PageHeader, { breadcrumb: 'example.com', title: ar ? 'الفرص' : 'Opportunities', actions: [
+        h(O.SegmentedControl, { key: 'd', label: 'Direction', value: dir[0], onChange: dir[1], options: [{ value: 'ltr', label: 'EN' }, { value: 'rtl', label: 'AR' }] }),
+        h(O.SegmentedControl, { key: 't', label: 'Theme', value: th[0], onChange: th[1], options: [{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }] })] }),
+      h(O.Tabs, { value: tab[0], onChange: tab[1], tabs: [{ value: 'over', label: 'Overview' }, { value: 'decay', label: 'Content decay', count: 3 }, { value: 'links', label: 'Internal links', count: 4 }] }),
+      h(O.Alert, { tone: 'info' }, 'Demo page for the Ocean Glass components. Data is sample data.'),
+      h('div', { className: 'row wrap', style: { gap: 14 } },
+        h(O.StatCard, { icon: 'trend', label: 'Clicks (28d)', value: '18.4k', delta: '+21.6%' }),
+        h(O.StatCard, { icon: 'alert', label: 'Pages decaying', value: '3', delta: '−412', trend: 'down' }),
+        h(O.StatCard, { icon: 'search', label: 'Not indexed', value: '3 / 214', trend: 'flat', delta: '0' })),
+      h(O.Card, { title: 'Content decay', subtitle: 'Source: Search Console', actions: h(O.Button, { size: 'sm', icon: 'download' }, 'Export') },
+        h(O.DataTable, { rows: rows, columns: [{ key: 'p', label: 'Page', render: function (r) { return h('b', { dir: 'ltr' }, r.p); } }, { key: 'c', label: 'Clicks', numeric: true }, { key: 'd', label: 'Change', render: function (r) { return h(O.Badge, { tone: r.d[1] }, h('span', { dir: 'ltr' }, r.d[0])); } }, { key: 'a', label: '', render: function () { return h(O.Button, { size: 'sm', variant: 'primary', onClick: function () { dr[1](true); } }, 'Details'); } }] })),
+      toast[0] ? h(O.Toast, null, 'Refresh task created') : null),
+    h(O.Drawer, { open: dr[0], title: 'Create refresh task', onClose: function () { dr[1](false); }, footer: [h(O.Button, { key: 'c', onClick: function () { dr[1](false); } }, 'Cancel'), h(O.Button, { key: 's', variant: 'primary', onClick: function () { dr[1](false); toast[1](true); setTimeout(function () { toast[1](false); }, 3000); } }, 'Create task')] },
+      h(O.Field, { label: 'Assign to' }, h(O.Select, { options: ['Content Worker', 'Me'] })),
+      h(O.Checkbox, { label: 'Ask me before publishing', defaultChecked: true })));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

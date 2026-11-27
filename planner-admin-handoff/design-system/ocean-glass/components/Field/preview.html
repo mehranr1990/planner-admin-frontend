@@ -1,0 +1,16 @@
+<!-- @dsCard group="Forms" height=190 -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>body{margin:0;padding:20px;background:var(--bg)}.stage{display:flex;flex-wrap:wrap;gap:12px;align-items:center}</style></head>
+<body><div id="root"></div>
+<script>
+var O = window.OceanGlass, h = React.createElement;
+function Demo() {
+  var s = React.useState(''), v = s[0];
+  var bad = v.length > 0 && !/^[a-z0-9-]+\.[a-z0-9-]+\.[a-z.]{2,}$/i.test(v);
+  return h('div', {className:'col', style:{gap:14, maxWidth:420}},
+    h(O.Field, {label:'Custom domain', help:'A subdomain such as blog.example.com', error: bad ? 'Enter a subdomain like blog.example.com' : null}, h(O.Input, {mono:true, value:v, placeholder:'blog.yourdomain.com', onChange:function(e){s[1](e.target.value)}})),
+    h(O.Field, {label:'Run schedule'}, h(O.Select, {options:['Every Monday 06:00','Daily 07:00','Only when I ask']})));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script></body></html>

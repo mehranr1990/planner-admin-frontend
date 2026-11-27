@@ -1,0 +1,14 @@
+<!-- @dsCard group="Data display" height=200 -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>body{margin:0;padding:20px;background:var(--bg)}.stage{display:flex;flex-wrap:wrap;gap:12px;align-items:center}</style></head>
+<body><div id="root"></div>
+<script>
+var O = window.OceanGlass, h = React.createElement;
+function Demo() {
+  return h(O.Card, {title:'Opportunity queue', subtitle:'Ranked by estimated impact × effort. Estimates, not promises.', actions:h(O.Button, {size:'sm', icon:'refresh'}, 'Re-scan')},
+    h('div', {className:'row', style:{gap:12, padding:12, borderRadius:12, background:'var(--surface2)'}},
+      h(O.Badge, {tone:'warning'}, 'Decay'), h('b', {className:'f1', style:{fontSize:13.5}}, 'Refresh “All-on-4 recovery timeline”'), h(O.Button, {variant:'primary', size:'sm'}, 'Create task')));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script></body></html>

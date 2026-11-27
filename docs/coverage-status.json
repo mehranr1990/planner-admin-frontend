@@ -1,0 +1,813 @@
+{
+  "contractCommit": "7f8582224af97d713ae6c09183917f38ce1db48d",
+  "contractOps": 212,
+  "routes": {
+    "/auth/sign-in": {
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "localComponent": true
+    },
+    "/auth/mfa/enroll": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/auth/mfa/challenge": {
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "localComponent": true
+    },
+    "/auth/recovery": {
+      "pending": "Intentionally unsupported unauthenticated recovery; authorized operators use the P2 independent approval workflow.",
+      "contract": false,
+      "live": false,
+      "mock": false,
+      "localComponent": true
+    },
+    "/account/profile": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/account/sessions": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/account/security": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/admin-operators": {
+      "pending": "Restricted CLI provisioning only; no operator directory or HTTP provisioning contract.",
+      "contract": false,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/dashboard": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/users": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/users/[userId]": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/users/bulk": {
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "localComponent": true
+    },
+    "/workspaces": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/workspaces/new": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/workspaces/[workspaceRef]": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/workspaces/[workspaceRef]/transfer": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/workspaces/[workspaceRef]/members": {
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "localComponent": true
+    },
+    "/workspaces/[workspaceRef]/invitations": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/memberships": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/memberships/invitations": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/security": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/security/sessions": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/security/approvals": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/security/admin-recovery": {
+      "pending": "MFA recovery requires independently reviewed identity evidence and a different authorized approver. The locked-out operator contacts an authorized operator.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/security/alerts": {
+      "mock": true,
+      "pending": "Security policy changes use the reviewed approval workflow. Independent prototype rule CRUD is unavailable.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/audit": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/audit/[eventId]": {
+      "mock": true,
+      "pending": "Inspect immutable events from the authorized category search. The backend does not expose an event-by-ID operation.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/audit/retention": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/privacy": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/privacy/requests": {
+      "mock": true,
+      "pending": "Deletion requests are inspected by exact request ID. There is no combined export and deletion queue.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/privacy/requests/[requestId]": {
+      "pending": "Deletion requests are inspected by exact request ID. There is no combined export and deletion queue.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/privacy/policies": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/privacy/exports": {
+      "pending": "Personal portability exports belong to the ordinary account owner workflow. Admin-on-behalf exports and impersonation are unavailable.",
+      "contract": false,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/privacy/deletions": {
+      "mock": true,
+      "pending": "Deletion requests are inspected by exact request ID. There is no combined export and deletion queue.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/operations/health": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/operations/health/incidents": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/operations/health/incidents/[id]": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/operations/health/alerts": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/operations/jobs": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/operations/jobs/[jobId]": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/operations/jobs/schedules": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/operations/jobs/retention": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/operations/storage": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/operations/storage/quotas": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/operations/storage/cleanup": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/operations/storage/files": {
+      "mock": true,
+      "pending": "Private-file access requires one exact file and scope, a reason and recent MFA. Each attachment request is separately audited.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/operations/backups": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/operations/backups/[backupId]": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/operations/backups/schedules": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/operations/backups/restore": {
+      "mock": true,
+      "pending": "A restore request and second approval do not execute a physical restore. Operator-controlled restore and verification remain required.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/communications": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/communications/compose": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/communications/templates": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/communications/templates/[id]": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/communications/deliveries": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/communications/preferences": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/communications/campaigns/[id]": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/support": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/support/[ticketId]": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/support/queues": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/support/reports": {
+      "pending": "Independent aggregate support reports are outside the approved contract. Current ticket pages cannot establish platform-wide SLA or satisfaction totals.",
+      "contract": false,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/moderation": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/moderation/[caseId]": {
+      "mock": true,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/moderation/appeals": {
+      "mock": true,
+      "pending": "Appeals use case state and require a different authorized reviewer. Reported content remains case-bound.",
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/moderation/policies": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/plans": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/plans/new": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/plans/[planId]": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/plans/[planId]/prices": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/plans/[planId]/versions": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/plans/add-ons": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/plans/add-ons/[addOnId]": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/plans/features": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/plans/eligibility": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/subscriptions": {
+      "pending": "Choose the exact commercial customer before loading subscriptions or financial records. Logical Team scopes remain separate from Company storage scopes.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/subscriptions/grant": {
+      "pending": "Choose the exact commercial customer before loading subscriptions or financial records. Logical Team scopes remain separate from Company storage scopes.",
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/subscriptions/[subscriptionId]": {
+      "pending": "Choose the exact commercial customer before loading subscriptions or financial records. Logical Team scopes remain separate from Company storage scopes.",
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/subscriptions/[subscriptionId]/change": {
+      "pending": "Choose the exact commercial customer before loading subscriptions or financial records. Logical Team scopes remain separate from Company storage scopes.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/subscriptions/[subscriptionId]/overrides": {
+      "pending": "Choose the exact commercial customer before loading subscriptions or financial records. Logical Team scopes remain separate from Company storage scopes.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/subscriptions/[subscriptionId]/history": {
+      "pending": "Choose the exact commercial customer before loading subscriptions or financial records. Logical Team scopes remain separate from Company storage scopes.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/subscriptions/policies": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/billing": {
+      "pending": "Choose the exact commercial customer before loading subscriptions or financial records. Logical Team scopes remain separate from Company storage scopes.",
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/billing/invoices": {
+      "pending": "Choose the exact commercial customer before loading subscriptions or financial records. Logical Team scopes remain separate from Company storage scopes.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/billing/invoices/[invoiceId]": {
+      "pending": "Choose the exact commercial customer before loading subscriptions or financial records. Logical Team scopes remain separate from Company storage scopes.",
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/billing/payments": {
+      "pending": "Choose the exact commercial customer before loading subscriptions or financial records. Logical Team scopes remain separate from Company storage scopes.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/billing/payments/[paymentId]": {
+      "pending": "Choose the exact commercial customer before loading subscriptions or financial records. Logical Team scopes remain separate from Company storage scopes.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/billing/refunds": {
+      "pending": "Choose the exact commercial customer before loading subscriptions or financial records. Logical Team scopes remain separate from Company storage scopes.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/billing/credits": {
+      "pending": "Choose the exact commercial customer before loading subscriptions or financial records. Logical Team scopes remain separate from Company storage scopes.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/billing/promotions": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/billing/prices": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/billing/reports": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/billing/settings": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/feature-flags": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/feature-flags/[flagKey]": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/feature-flags/evaluator": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/feature-flags/rollouts": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/configuration": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/configuration/[key]": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/configuration/changes": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/settings": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/settings/general": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/settings/maintenance": {
+      "pending": "Maintenance countdowns are advisory. Reopening requires current readiness and an independent approval; countdown expiry never reopens the platform.",
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/settings/maintenance/history": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/settings/changes": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/analytics": {
+      "pending": "Suppressed values remain unavailable. Cohort thresholds, periods, coverage and freshness come from the server.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/analytics/activity": {
+      "pending": "Suppressed values remain unavailable. Cohort thresholds, periods, coverage and freshness come from the server.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/analytics/retention": {
+      "pending": "Suppressed values remain unavailable. Cohort thresholds, periods, coverage and freshness come from the server.",
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/analytics/funnels": {
+      "pending": "Suppressed values remain unavailable. Cohort thresholds, periods, coverage and freshness come from the server.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/analytics/features": {
+      "pending": "Suppressed values remain unavailable. Cohort thresholds, periods, coverage and freshness come from the server.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/analytics/events": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/analytics/revenue": {
+      "pending": "Financial reports separate currencies and retain exact minor-unit strings. Historical MRR and foreign-exchange totals are unavailable.",
+      "mock": true,
+      "contract": true,
+      "live": false,
+      "localComponent": true
+    },
+    "/analytics/reports": {
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "contract": true,
+      "live": false,
+      "mock": true,
+      "localComponent": true
+    },
+    "/_coverage": {
+      "contract": true,
+      "live": false,
+      "pending": "",
+      "mock": true,
+      "localComponent": true
+    },
+    "/_fallback": {
+      "contract": true,
+      "live": false,
+      "pending": "",
+      "mock": true,
+      "localComponent": true
+    },
+    "/_support": {
+      "contract": true,
+      "live": false,
+      "pending": "",
+      "mock": true,
+      "localComponent": true
+    }
+  },
+  "shared": "- [x] State matrix: loading, empty, data, partial (Unavailable metrics), not connected, 401, 403, 404, 409/412, 422/400, 429 (Retry-After countdown), 500 (request ID), offline (cached data + paused mutations), 503/maintenance, pending-approval, scheduled — `src/components/admin/page.tsx` (PageState, FailureBlock) and `flow.tsx` (mutation outcomes).\n- [x] AdminPageHeader (`Frame`), DataTable/FilterBar/Pager (`table.tsx`), StatusTimeline, DiffPreview, Stepper, KeyValueList, MetricCard (`primitives.tsx`), ReasonDialog + SensitiveActionConfirm + AsyncActionState (`flow.tsx`), PermissionGate (`ActBtn`, `useMutationBlock`, route 403), Drawer/Modal/Toast (`overlay.tsx`).\n- [x] DetailHeader, ExportAction (capability, scope, CSV hardening), VersionTimeline, charts (line/bar/hbars/heatmap), SuspensionFields (timezone → UTC) — `detail.tsx`, `charts.tsx`.\n- [x] PolicyEditor (draft → validate → simulate → publish/approval, rollback as new version) and provisional-page toolkit — `src/views/prov.tsx`; EvidenceAttachment (attach/download audited, never inline) on recovery, support, moderation and payment pages; MaintenanceNotice banner + read-only mutation blocking — `src/shell/Shell.tsx`, `src/core/maintenance.ts`; static fallback `/_fallback`.",
+  "browserReview": "2026-11-24, headless Chrome against `next dev` (Next 16.4.5): all 111 non-auth routes signed in as Mock Super Admin in EN/dark/1440, FA-RTL/light/390 and EN/light/768 — 0 console errors, 0 horizontal overflow, every page has its h1. Interactive checks: auth guard + next= redirect, wrong password/TOTP, search/sort/pager, suspend dialog (reason + expiry validation, focus trap, Esc focus return), forced 403/404/429/503/offline page states, role gate (SUPPORT → 403), confirmed sign-out. Visual sign-off remains with the owner."
+}

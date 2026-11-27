@@ -1,0 +1,14 @@
+<!-- @dsCard group="Actions" height=80 -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>body{margin:0;padding:20px;background:var(--bg)}.stage{display:flex;flex-wrap:wrap;gap:12px;align-items:center}</style></head>
+<body><div id="root"></div>
+<script>
+var O = window.OceanGlass, h = React.createElement;
+function Demo() {
+  var s = React.useState(['ok']), on = s[0];
+  var t = function(k){ return function(){ s[1](on.indexOf(k)>=0 ? on.filter(function(x){return x!==k}) : on.concat(k)); }; };
+  return h('div', {className:'stage'}, [['all','All runs'],['ok','Success'],['fail','Failed / partial'],['run','Running']].map(function(c){ return h(O.Chip, {key:c[0], selected:on.indexOf(c[0])>=0, onClick:t(c[0])}, c[1]); }));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script></body></html>

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Data display" height=130 -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>body{margin:0;padding:20px;background:var(--bg)}.stage{display:flex;flex-wrap:wrap;gap:12px;align-items:center}</style></head>
+<body><div id="root"></div>
+<script>
+var O = window.OceanGlass, h = React.createElement;
+function Demo() {
+  return h('div', {className:'stage'},
+    h(O.StatCard, {icon:'trend', label:'Clicks (28d)', value:'18.4k', delta:'+21.6%'}),
+    h(O.StatCard, {icon:'doc', label:'Articles published', value:'24', delta:'+6'}),
+    h(O.StatCard, {icon:'alert', label:'Pages decaying', value:'3', delta:'−412 clicks', trend:'down'}));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script></body></html>

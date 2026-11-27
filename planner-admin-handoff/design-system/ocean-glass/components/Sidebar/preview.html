@@ -1,0 +1,18 @@
+<!-- @dsCard group="Navigation" height=560 -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>body{margin:0;padding:20px;background:var(--bg)}.stage{display:flex;flex-wrap:wrap;gap:12px;align-items:center}</style></head>
+<body><div id="root"></div>
+<script>
+var O = window.OceanGlass, h = React.createElement;
+function Demo() {
+  var s = React.useState('opp'), c = React.useState(false);
+  var groups = [{label:'Workspace', items:[{value:'home',label:'Overview',icon:'home'},{value:'inbox',label:'Inbox',icon:'inbox',badge:'5'}]},
+    {label:'Intelligence', items:[{value:'opp',label:'Opportunities',icon:'trend'},{value:'kw',label:'Keywords',icon:'key'}]},
+    {label:'Configure', items:[{value:'int',label:'Integrations',icon:'hook'},{value:'set',label:'Settings',icon:'gear'}]}];
+  return h('div', {className:'row', style:{alignItems:'flex-start', gap:16}},
+    h(O.Sidebar, {groups:groups, active:s[0], onNavigate:s[1], collapsed:c[0]}),
+    h(O.Button, {size:'sm', icon:'sidebar', onClick:function(){c[1](!c[0])}}, c[0] ? 'Expand' : 'Collapse'));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script></body></html>
