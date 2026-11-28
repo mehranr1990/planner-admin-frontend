@@ -122,7 +122,7 @@ export async function submitOperation(op: Operation, input: FormRequest, options
   let path = approved.path;
   for (const [key, value] of Object.entries(input.path ?? {})) path = path.replace(`{${key}}`, encodeURIComponent(String(value)));
   if (path.includes('{')) throw new ApiFailure({ kind: 'validation' });
-  const url = new URL(`${API_ORIGIN}${path}`);
+  const url = new URL(`${API_ORIGIN}${path}`, typeof window === 'undefined' ? undefined : window.location.origin);
   for (const [key, value] of Object.entries(input.query ?? {}))
     if (value !== undefined) {
       if (Array.isArray(value)) value.forEach((v) => url.searchParams.append(key, String(v)));

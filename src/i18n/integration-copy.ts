@@ -1,4 +1,6 @@
 export const INTEGRATION_FA: Record<string, string> = {
+  'Admin recovery is available only for Personal account deletion requests.':
+    'بازیابی مدیریتی فقط برای درخواست حذف حساب شخصی در دسترس است.',
   'Some per-user relationship shortcuts are unavailable because these APIs do not accept a user filter. Open the owning module with an exact authorized record or customer ID.':
     'برخی میان‌برهای روابط هر کاربر در دسترس نیستند، زیرا این سرویس‌ها فیلتر کاربر نمی‌پذیرند. ماژول مالک را با شناسهٔ دقیق رکورد یا مشتری مجاز باز کنید.',
   'Per-user relationship shortcuts are unavailable because these APIs do not accept a user filter. Open the owning module with an exact authorized record or customer ID.':

@@ -19,7 +19,8 @@ client.use({
   async onResponse({ schemaPath, request, response }) {
     if (!response.ok || response.status === 204) return;
     const op = OPERATIONS.find((o) => o.path === schemaPath && o.method === request.method);
-    if (op?.media === 'application/json' && op.response) {
+    // Better Auth provider responses use the defensive parsers below; its OpenAPI object is opaque.
+    if (op?.media === 'application/json' && op.response && !schemaPath.startsWith('/api/v1/admin/auth/')) {
       const value: unknown = await response.clone().json().catch(() => undefined);
       if (schemaIssues(op.response, value).length) throw new ApiFailure({ kind: 'server', message: 'Unexpected server response', operation: op.id, requestId: response.headers.get('x-request-id') ?? undefined });
     }

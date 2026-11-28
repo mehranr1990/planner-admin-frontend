@@ -417,3 +417,99 @@ describe('system email logs and authoritative maintenance', () => {
     expect(maintenanceMode({ ...status, items: [] })).toBe('off');
   });
 });
+
+describe('Live catalog regression: fields named description', () => {
+  it('keeps every declared required property in closed runtime schemas', () => {
+    const missing: string[] = [];
+    const walk = (value: unknown, path: string) => {
+      if (!value || typeof value !== 'object') return;
+      if (Array.isArray(value)) {
+        value.forEach((item, index) => walk(item, path + '.' + index));
+        return;
+      }
+      const schema = value as { properties?: Record<string, unknown>; required?: string[]; [key: string]: unknown };
+      if (schema.properties && schema.required)
+        for (const key of schema.required) if (!Object.hasOwn(schema.properties, key)) missing.push(path + '.' + key);
+      for (const [key, item] of Object.entries(schema)) walk(item, path + '.' + key);
+    };
+    for (const op of OPERATIONS) {
+      walk(op.body, op.id + '.body');
+      walk(op.response, op.id + '.response');
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('accepts actual workspace profile descriptions and keeps their declared type', () => {
+    const profile = operationFor('GET', 'workspaces/{id}').response!.properties!.profile!;
+    expect(schemaIssues(profile, { title: '[QA] Workspace', description: null, revision: 1 })).toEqual([]);
+    expect(schemaIssues(profile, { title: '[QA] Workspace', description: 'Live profile', revision: 1 })).toEqual([]);
+    expect(schemaIssues(profile, { title: '[QA] Workspace', description: 42, revision: 1 })).not.toEqual([]);
+  });
+
+  it('allows the published moderation and invoice description fields through request validation', () => {
+    expect(
+      requestIssues(operationFor('POST', 'moderation/reports'), {
+        body: { category: 'QA', description: '[QA] Live verification', reason: '[QA] Regression coverage' },
+      }),
+    ).toEqual([]);
+    expect(
+      requestIssues(operationFor('POST', 'commerce/customers/{id}/invoices'), {
+        path: { id: userId },
+        body: {
+          reason: '[QA] Regression coverage',
+          subtotal: '100',
+          description: '[QA] Invoice',
+          promotionCodes: [],
+          currency: 'USD',
+          subscriptionId: null,
+        },
+      }),
+    ).toEqual([]);
+  });
+});
+
+describe('Live recovery boundary regression', () => {
+  it.each([
+    ['TEAM', true],
+    ['COMPANY', true],
+    ['ACCOUNT', false],
+  ] as const)('applies the supported Admin recovery boundary for %s', async (kind, disabled) => {
+    renderPage(
+      <OperationDialog
+        op={operationFor('POST', 'privacy/deletion-requests/{id}/recover')}
+        binding={SCREEN_BINDINGS['/privacy/deletions']}
+        params={{}}
+        selection={{
+          op: operationFor('GET', 'privacy/deletion-requests/{id}'),
+          resource: 'deletion-requests',
+          record: { id: targetId, kind, state: 'APPLIED' },
+        }}
+        onClose={() => undefined}
+      />,
+      { routePath: '/privacy/deletions', transport: authed },
+    );
+    await waitFor(() => expect((screen.getByRole('button', { name: 'Confirm' }) as HTMLButtonElement).disabled).toBe(disabled));
+    if (disabled) expect(screen.getByText('Admin recovery is available only for Personal account deletion requests.')).toBeTruthy();
+    else expect(screen.queryByText('Admin recovery is available only for Personal account deletion requests.')).toBeNull();
+  });
+});
+
+describe('Live provider response regression', () => {
+  it('parses authenticated Better Auth session arrays with the dedicated provider schema', async () => {
+    const sessions = [
+      { token: 'synthetic-session-token', id: targetId, createdAt: '2026-11-28T00:00:00.000Z', expiresAt: '2026-11-28T01:00:00.000Z' },
+    ];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => json(sessions)),
+    );
+    await expect(liveTransport.auth.listSessions()).resolves.toEqual(sessions);
+  });
+  it('still rejects provider session entries without the required token', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => json([{ id: targetId }])),
+    );
+    await expect(liveTransport.auth.listSessions()).rejects.toMatchObject({ kind: 'server' });
+  });
+});

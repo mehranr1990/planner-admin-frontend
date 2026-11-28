@@ -4016,6 +4016,9 @@
             "type": "string",
             "pattern": "^(0|[1-9][0-9]{0,23})$"
            },
+           "description": {
+            "type": "string"
+           },
            "createdAt": {
             "type": "string",
             "format": "date-time",
@@ -4163,6 +4166,11 @@
       "type": "string",
       "pattern": "^(0|[1-9][0-9]{0,23})$"
      },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
      "promotionCodes": {
       "default": [],
       "maxItems": 5,
@@ -4302,6 +4310,9 @@
         "total": {
          "type": "string",
          "pattern": "^(0|[1-9][0-9]{0,23})$"
+        },
+        "description": {
+         "type": "string"
         },
         "createdAt": {
          "type": "string",
@@ -6433,6 +6444,9 @@
          "type": "string",
          "pattern": "^(0|[1-9][0-9]{0,23})$"
         },
+        "description": {
+         "type": "string"
+        },
         "createdAt": {
          "type": "string",
          "format": "date-time",
@@ -6565,6 +6579,11 @@
       "type": "string",
       "pattern": "^(0|[1-9][0-9]{0,23})$"
      },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
      "promotionCodes": {
       "default": [],
       "maxItems": 5,
@@ -6686,6 +6705,9 @@
         "total": {
          "type": "string",
          "pattern": "^(0|[1-9][0-9]{0,23})$"
+        },
+        "description": {
+         "type": "string"
         },
         "createdAt": {
          "type": "string",
@@ -6924,6 +6946,9 @@
          "type": "string",
          "pattern": "^(0|[1-9][0-9]{0,23})$"
         },
+        "description": {
+         "type": "string"
+        },
         "createdAt": {
          "type": "string",
          "format": "date-time",
@@ -7160,6 +7185,9 @@
         "total": {
          "type": "string",
          "pattern": "^(0|[1-9][0-9]{0,23})$"
+        },
+        "description": {
+         "type": "string"
         },
         "createdAt": {
          "type": "string",
@@ -7402,6 +7430,9 @@
         "total": {
          "type": "string",
          "pattern": "^(0|[1-9][0-9]{0,23})$"
+        },
+        "description": {
+         "type": "string"
         },
         "createdAt": {
          "type": "string",
@@ -20819,6 +20850,9 @@
         "category": {
          "type": "string"
         },
+        "description": {
+         "type": "string"
+        },
         "priority": {
          "type": "string",
          "enum": [
@@ -20964,6 +20998,9 @@
       ]
      },
      "category": {
+      "type": "string"
+     },
+     "description": {
       "type": "string"
      },
      "priority": {
@@ -21480,6 +21517,9 @@
      "category": {
       "type": "string"
      },
+     "description": {
+      "type": "string"
+     },
      "priority": {
       "type": "string",
       "enum": [
@@ -21666,6 +21706,9 @@
       ]
      },
      "category": {
+      "type": "string"
+     },
+     "description": {
       "type": "string"
      },
      "priority": {
@@ -21970,6 +22013,11 @@
       "minLength": 1,
       "maxLength": 80
      },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+     },
      "reason": {
       "type": "string",
       "minLength": 1,
@@ -22003,6 +22051,9 @@
       ]
      },
      "category": {
+      "type": "string"
+     },
+     "description": {
       "type": "string"
      },
      "priority": {
@@ -37189,6 +37240,12 @@
             "title": {
              "type": "string"
             },
+            "description": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
             "revision": {
              "type": "integer",
              "exclusiveMinimum": 0,
@@ -37392,6 +37449,10 @@
       "minLength": 1,
       "maxLength": 300
      },
+     "description": {
+      "type": "string",
+      "maxLength": 10000
+     },
      "retentionPolicyVersion": {
       "type": "string",
       "minLength": 1,
@@ -37506,6 +37567,12 @@
         "properties": {
          "title": {
           "type": "string"
+         },
+         "description": {
+          "type": [
+           "string",
+           "null"
+          ]
          },
          "revision": {
           "type": "integer",
@@ -37701,6 +37768,10 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 300
+     },
+     "description": {
+      "type": "string",
+      "maxLength": 10000
      }
     },
     "required": [
@@ -37728,6 +37799,12 @@
       "properties": {
        "title": {
         "type": "string"
+       },
+       "description": {
+        "type": [
+         "string",
+         "null"
+        ]
        }
       },
       "required": [
@@ -37741,6 +37818,12 @@
       "properties": {
        "title": {
         "type": "string"
+       },
+       "description": {
+        "type": [
+         "string",
+         "null"
+        ]
        }
       },
       "required": [
@@ -37869,6 +37952,12 @@
         "properties": {
          "title": {
           "type": "string"
+         },
+         "description": {
+          "type": [
+           "string",
+           "null"
+          ]
          },
          "revision": {
           "type": "integer",
@@ -39200,6 +39289,12 @@
          "title": {
           "type": "string"
          },
+         "description": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
          "revision": {
           "type": "integer",
           "exclusiveMinimum": 0,
@@ -39491,6 +39586,12 @@
         "properties": {
          "title": {
           "type": "string"
+         },
+         "description": {
+          "type": [
+           "string",
+           "null"
+          ]
          },
          "revision": {
           "type": "integer",

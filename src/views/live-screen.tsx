@@ -46,6 +46,9 @@ export function resultResource(op: Operation): string {
   if (['preview', 'run', 'check', 'repair', 'expire', 'query', 'compare', 'financial'].includes(path.at(-1)!)) return path.at(-2)!;
   return path.at(-1)!;
 }
+function sharedDeletionRecovery(op: Operation, record?: ServerRecord): boolean {
+  return relativePath(op) === 'privacy/deletion-requests/{id}/recover' && (record?.kind === 'TEAM' || record?.kind === 'COMPANY');
+}
 export function operationLabel(op: Operation, lang: 'en' | 'fa'): string {
   const parts = relativePath(op).split('/');
   const resource = parts.includes('{id}')
@@ -455,6 +458,7 @@ export function OperationDialog({
     maintenanceExempt: maintenanceControl(op),
   });
   const selfApproval = /\/approve$/.test(op.path) && selection?.record.requesterAdminId === auth.session?.id;
+  const unsupportedRecovery = sharedDeletionRecovery(op, selection?.record);
   const target = String(input.path?.id ?? (isRecord(input.body) ? (input.body.targetId ?? input.body.targetAdminId ?? '') : ''));
   const dangerous = /delete|\/execute$|\/apply$|\/reopen$|\/refund$|\/write-off$|\/send$|\/kill$/.test(op.path);
   const errors = Object.fromEntries((failure?.details ?? []).map((d) => [d.path, d.code]));
@@ -488,6 +492,7 @@ export function OperationDialog({
     }
   };
   const submit = async () => {
+    if (unsupportedRecovery) return;
     setFailure(null);
     const issues = requestIssues(op, input);
     if (issues.length) {
@@ -556,7 +561,12 @@ export function OperationDialog({
               variant={dangerous ? 'danger' : 'primary'}
               loading={busy}
               disabled={
-                busy || !!block || selfApproval || (dangerous && !!target && confirmed !== target) || failure?.kind === 'rate_limited'
+                busy ||
+                !!block ||
+                selfApproval ||
+                unsupportedRecovery ||
+                (dangerous && !!target && confirmed !== target) ||
+                failure?.kind === 'rate_limited'
               }
               title={block}
               onClick={() => void submit()}
@@ -573,6 +583,9 @@ export function OperationDialog({
         </Box>
       ) : null}
       {selfApproval ? <Box tone="danger">{t('You created this request. A different operator must review it.')}</Box> : null}
+      {unsupportedRecovery ? (
+        <Box tone="warning">{t('Admin recovery is available only for Personal account deletion requests.')}</Box>
+      ) : null}
       {failure ? (
         <FailureBlock
           error={failure}
@@ -673,6 +686,12 @@ export function OperationDialog({
                       key={next.id}
                       label={operationLabel(next, lang)}
                       perm={next.capability}
+                      disabled={sharedDeletionRecovery(next, displayedResult)}
+                      title={
+                        sharedDeletionRecovery(next, displayedResult)
+                          ? t('Admin recovery is available only for Personal account deletion requests.')
+                          : undefined
+                      }
                       maintenanceExempt={maintenanceControl(next)}
                       onClick={() => onNext(next, { op, record: displayedResult, resource: resultResource(op), input })}
                     />

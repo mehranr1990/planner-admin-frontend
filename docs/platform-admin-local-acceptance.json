@@ -1,9 +1,9 @@
 {
   "backendRevision": "7f8582224af97d713ae6c09183917f38ce1db48d",
   "tests": {
-    "files": 13,
-    "total": 436,
-    "passed": 436,
+    "files": 14,
+    "total": 446,
+    "passed": 446,
     "failed": 0,
     "skipped": 0
   },
@@ -11,8 +11,8 @@
     {
       "name": "API contract verification",
       "passed": true,
-      "startedAt": "2026-11-27T12:45:36.148Z",
-      "completedAt": "2026-11-27T12:45:37.324Z",
+      "startedAt": "2026-11-28T08:26:39.367Z",
+      "completedAt": "2026-11-28T08:26:40.514Z",
       "commands": [
         {
           "command": "node scripts/openapi-sync.mjs --check",
@@ -23,101 +23,109 @@
           "exitCode": 0
         }
       ],
-      "log": ".verification/1.log"
+      "log": ".verification/1.log",
+      "reused": true,
+      "reuseReason": "Published contracts, generator and operation-to-screen inputs unchanged since successful checks."
     },
     {
       "name": "Operation-to-screen matrix",
       "passed": true,
-      "startedAt": "2026-11-27T12:45:37.325Z",
-      "completedAt": "2026-11-27T12:45:37.565Z",
+      "startedAt": "2026-11-28T08:26:40.515Z",
+      "completedAt": "2026-11-28T08:26:40.750Z",
       "commands": [
         {
           "command": "node scripts/integration-matrix.mjs --check",
           "exitCode": 0
         }
       ],
-      "log": ".verification/2.log"
+      "log": ".verification/2.log",
+      "reused": true,
+      "reuseReason": "Published contracts, generator and operation-to-screen inputs unchanged since successful checks."
     },
     {
       "name": "Typecheck",
       "passed": true,
-      "startedAt": "2026-11-27T12:45:37.566Z",
-      "completedAt": "2026-11-27T12:45:39.028Z",
+      "startedAt": "2026-11-28T09:01:58.086Z",
+      "completedAt": "2026-11-28T09:02:01.592Z",
       "commands": [
         {
           "command": "node node_modules/typescript/bin/tsc --noEmit",
           "exitCode": 0
         }
       ],
-      "log": ".verification/3.log"
+      "log": ".verification/live-final-2.log"
     },
     {
       "name": "ESLint",
       "passed": true,
-      "startedAt": "2026-11-27T12:45:39.028Z",
-      "completedAt": "2026-11-27T12:45:44.912Z",
+      "startedAt": "2026-11-28T09:02:01.593Z",
+      "completedAt": "2026-11-28T09:02:07.411Z",
       "commands": [
         {
           "command": "node node_modules/eslint/bin/eslint.js . --max-warnings 0",
           "exitCode": 0
         }
       ],
-      "log": ".verification/4.log"
+      "log": ".verification/live-final-3.log"
     },
     {
       "name": "Formatting",
       "passed": true,
-      "startedAt": "2026-11-27T12:45:44.912Z",
-      "completedAt": "2026-11-27T12:45:45.334Z",
+      "startedAt": "2026-11-28T09:02:07.411Z",
+      "completedAt": "2026-11-28T09:02:07.845Z",
       "commands": [
         {
           "command": "node scripts/format.mjs --check",
           "exitCode": 0
         }
       ],
-      "log": ".verification/5.log"
+      "log": ".verification/live-final-4.log"
     },
     {
       "name": "Unit and component tests, including permissions and transport",
       "passed": true,
-      "startedAt": "2026-11-27T12:45:45.334Z",
-      "completedAt": "2026-11-27T12:45:58.890Z",
+      "startedAt": "2026-11-28T09:02:07.845Z",
+      "completedAt": "2026-11-28T09:02:21.422Z",
       "commands": [
         {
-          "command": "node node_modules/vitest/vitest.mjs run --reporter=json --outputFile=.verification/final-tests.json",
+          "command": "node node_modules/vitest/vitest.mjs run --reporter=json --outputFile=.verification/live-final-tests.json",
           "exitCode": 0
         }
       ],
-      "log": ".verification/6.log"
+      "log": ".verification/live-final-5.log"
     },
     {
       "name": "Production build",
       "passed": true,
-      "startedAt": "2026-11-27T12:45:58.890Z",
-      "completedAt": "2026-11-27T12:46:03.606Z",
+      "startedAt": "2026-11-28T09:02:21.422Z",
+      "completedAt": "2026-11-28T09:02:26.988Z",
       "commands": [
         {
           "command": "node node_modules/next/dist/bin/next build",
           "exitCode": 0
         }
       ],
-      "log": ".verification/7.log"
+      "log": ".verification/live-final-6.log"
     },
     {
       "name": "Production Mock isolation",
       "passed": true,
-      "startedAt": "2026-11-27T12:46:03.607Z",
-      "completedAt": "2026-11-27T12:46:03.691Z",
+      "startedAt": "2026-11-28T09:02:26.988Z",
+      "completedAt": "2026-11-28T09:02:27.068Z",
       "commands": [
         {
           "command": "node scripts/mock-isolation.mjs",
           "exitCode": 0
         }
       ],
-      "log": ".verification/8.log"
+      "log": ".verification/live-final-7.log"
     }
   ],
-  "liveVerifiedOperations": 0,
+  "liveVerifiedOperations": 28,
   "e2e": "Not created or run",
-  "deployment": "Not performed"
+  "deployment": "Not performed",
+  "previousCheckpoint": ".verification/live-acceptance-failed-checkpoint.json",
+  "liveEvidence": "platform-admin-live-verification.md",
+  "locallyCorrectedOperationsDeploymentPending": 162,
+  "productionSameOriginRecheckedOperations": 13
 }

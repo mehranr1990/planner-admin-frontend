@@ -37,9 +37,12 @@ for (const line of source.split('\n')) {
   metadata.set(id, entry);
 }
 const references = new Set();
-function dereference(value) {
-  if (Array.isArray(value)) return value.map(dereference);
+const schemaMaps = new Set(['properties', 'patternProperties', '$defs', 'definitions', 'dependentSchemas']);
+function dereference(value, dictionary = false) {
+  if (Array.isArray(value)) return value.map((entry) => dereference(entry));
   if (!value || typeof value !== 'object') return value;
+  // A schema dictionary contains application field names, including "description".
+  if (dictionary) return Object.fromEntries(Object.entries(value).map(([name, schema]) => [name, dereference(schema)]));
   if (value.$ref) {
     references.add(value.$ref);
     return { $ref: value.$ref };
@@ -47,9 +50,10 @@ function dereference(value) {
   return Object.fromEntries(
     Object.entries(value)
       .filter(([key]) => !['$schema', 'description', 'examples', 'example'].includes(key))
-      .map(([k, v]) => [k, dereference(v)]),
+      .map(([key, entry]) => [key, ['default', 'const', 'enum'].includes(key) ? entry : dereference(entry, schemaMaps.has(key))]),
   );
 }
+
 const entries = [];
 for (const [path, methods] of Object.entries(doc.paths)) {
   for (const [method, op] of Object.entries(methods)) {
