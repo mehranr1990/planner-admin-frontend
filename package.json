@@ -15,7 +15,8 @@
     "format:check": "node scripts/format.mjs --check",
     "integration:check": "node scripts/integration-matrix.mjs --check",
     "mock:check": "node scripts/mock-isolation.mjs",
-    "quality": "npm run openapi:check && npm run integration:check && npm run typecheck && npm run lint -- --max-warnings 0 && npm run format:check && npm test && npm run build && npm run mock:check"
+    "quality": "npm run openapi:check && npm run integration:check && npm run typecheck && npm run lint -- --max-warnings 0 && npm run format:check && npm test && npm run build && npm run mock:check",
+    "test:live:local": "vitest run --config tests/live/vitest.live.config.mts"
   },
   "dependencies": {
     "@tanstack/react-query": "5.108.4",

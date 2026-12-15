@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 
 const root = process.cwd();
 const repo = resolve(root, '../planner-backend');
-const ref = '7f8582224af97d713ae6c09183917f38ce1db48d';
+const ref = '6a4456d1410e94d97a06e2b47852f64051adf2cd';
 const source = execFileSync(
   'git',
   [
@@ -74,7 +74,7 @@ for (const [path, methods] of Object.entries(doc.paths)) {
     });
   }
 }
-if (entries.length !== 212 || Object.keys(roles).length !== 4) throw new Error('Published inventory changed');
+if (entries.length !== 218 || Object.keys(roles).length !== 4) throw new Error('Published inventory changed');
 const schemas = {};
 const maintenance = dereference(doc['x-maintenance-status']?.responses['200'].content['application/json'].schema);
 for (const reference of references) {
@@ -97,5 +97,5 @@ for (const [name, value] of Object.entries(artifacts)) {
   } else writeFileSync(file, value);
 }
 console.log(
-  `Integration catalog ${check ? 'verified' : 'generated'}: 212 operations, 22 modules, four exact role catalogs (${ref.slice(0, 7)}).`,
+  `Integration catalog ${check ? 'verified' : 'generated'}: 218 operations, 22 modules, four exact role catalogs (${ref.slice(0, 7)}).`,
 );

@@ -129,4 +129,14 @@ export const INTEGRATION_FA: Record<string, string> = {
     'شمارش معکوس نگهداری فقط اطلاع‌رسانی است. بازگشایی به آمادگی فعلی و تأیید مستقل نیاز دارد؛ پایان شمارش پلتفرم را باز نمی‌کند.',
   'Financial reports separate currencies and retain exact minor-unit strings. Historical MRR and foreign-exchange totals are unavailable.':
     'گزارش مالی ارزها را جدا و مقادیر دقیق کوچک‌ترین واحد را به‌صورت رشته نگه می‌دارد. درآمد ماهانهٔ تکرارشوندهٔ تاریخی و مجموع تبدیل ارز در دسترس نیست.',
+  'Category shows the name captured when the ticket was filed; a catalog reference exists only for catalog-backed tickets. Evidence downloads only when the server marks it eligible after scanning.':
+    'دسته، نامی را نشان می‌دهد که هنگام ثبت تیکت ذخیره شد؛ ارجاع به فهرست فقط برای تیکت‌های مبتنی بر فهرست وجود دارد. مدارک فقط وقتی دانلود می‌شوند که سرور پس از اسکن آن‌ها را مجاز اعلام کند.',
+  'Category shows the reason captured when the case was reported; a reason reference exists only for catalog-backed reports. Case metadata never grants content access; content and evidence use separately audited operations.':
+    'دسته، دلیلی را نشان می‌دهد که هنگام گزارش پرونده ذخیره شد؛ ارجاع به دلیل فقط برای گزارش‌های مبتنی بر فهرست وجود دارد. فراداده پرونده هرگز دسترسی به محتوا نمی‌دهد؛ محتوا و مدارک با عملیات جداگانه و ممیزی‌شده در دسترس‌اند.',
+  'tasks.defaultPriority applies only when a new task omits a priority; existing tasks and explicit choices never change. uploads.maxBytes is enforced when an upload is admitted; existing larger files are counted in the preview impact but never removed. Disabling tasks or files stops new work only; reads and cleanup continue.':
+    'tasks.defaultPriority فقط وقتی اعمال می‌شود که وظیفه جدید بدون اولویت ایجاد شود؛ وظایف موجود و انتخاب‌های صریح هرگز تغییر نمی‌کنند. uploads.maxBytes هنگام پذیرش بارگذاری اعمال می‌شود؛ فایل‌های بزرگ‌تر موجود در اثر پیش‌نمایش شمرده می‌شوند ولی هرگز حذف نمی‌شوند. غیرفعال کردن وظایف یا فایل‌ها فقط کار جدید را متوقف می‌کند؛ خواندن و پاک‌سازی ادامه دارد.',
+  'platform.locale applies only to accounts whose language is still implicit. Explicit and historical account preferences are never overwritten.':
+    'platform.locale فقط برای حساب‌هایی اعمال می‌شود که زبانشان هنوز ضمنی است. ترجیحات صریح و قبلی حساب هرگز بازنویسی نمی‌شوند.',
+  'Personal accounts follow the owner-approved policy supplied by the server. A deleted account is recoverable only during its deletion grace period; backup expiry is a separate limit and never restores an erased account.':
+    'حساب‌های شخصی از سیاست تأییدشده مالک که سرور ارائه می‌کند پیروی می‌کنند. حساب حذف‌شده فقط در مهلت ارفاقی حذف قابل بازیابی است؛ انقضای پشتیبان محدودیتی جداگانه است و هرگز حساب پاک‌شده را بازنمی‌گرداند.',
 };

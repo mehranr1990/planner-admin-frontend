@@ -1733,6 +1733,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/moderation/reasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Requires admin.moderation.read. Mutations require recent MFA and an Idempotency-Key. Critical changes require a distinct authorized approver. User login restrictions reuse P1 account suspension. */
+        get: operations["platformAdminP4_get_moderation_reasons"];
+        put?: never;
+        /** @description Requires admin.moderation.manage. Mutations require recent MFA and an Idempotency-Key. Critical changes require a distinct authorized approver. User login restrictions reuse P1 account suspension. */
+        post: operations["platformAdminP4_post_moderation_reasons"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/moderation/reasons/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Requires admin.moderation.manage. Mutations require recent MFA and an Idempotency-Key. Critical changes require a distinct authorized approver. User login restrictions reuse P1 account suspension. */
+        patch: operations["platformAdminP4_patch_moderation_reasons__id"];
+        trace?: never;
+    };
     "/api/v1/admin/moderation/reports": {
         parameters: {
             query?: never;
@@ -2583,6 +2618,41 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/support/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Requires admin.support.read. Mutations require recent MFA and an Idempotency-Key. Critical changes require a distinct authorized approver. User login restrictions reuse P1 account suspension. */
+        get: operations["platformAdminP4_get_support_categories"];
+        put?: never;
+        /** @description Requires admin.support.configure. Mutations require recent MFA and an Idempotency-Key. Critical changes require a distinct authorized approver. User login restrictions reuse P1 account suspension. */
+        post: operations["platformAdminP4_post_support_categories"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/support/categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Requires admin.support.configure. Mutations require recent MFA and an Idempotency-Key. Critical changes require a distinct authorized approver. User login restrictions reuse P1 account suspension. */
+        patch: operations["platformAdminP4_patch_support_categories__id"];
         trace?: never;
     };
     "/api/v1/admin/support/notices": {
@@ -16230,6 +16300,7 @@ export interface operations {
                             /** @enum {string} */
                             priority: "LOW" | "NORMAL" | "HIGH" | "URGENT";
                             publicOutcome: string | null;
+                            reasonId: string | null;
                             revision: number;
                             /** @enum {string} */
                             sourceKind: "ACCOUNT" | "WORKSPACE" | "BEHAVIOR" | "TASK" | "NOTE" | "MESSAGE";
@@ -16336,11 +16407,14 @@ export interface operations {
                         evidence: {
                             /** Format: date-time */
                             createdAt: string;
+                            downloadEligible: boolean;
                             filename: string;
                             /** Format: uuid */
                             id: string;
                             mediaType: string;
                             size: number;
+                            /** @enum {string} */
+                            status: "PROCESSING" | "SCAN_PENDING" | "AVAILABLE" | "UNAVAILABLE";
                         }[];
                         history: {
                             /** Format: date-time */
@@ -16357,6 +16431,7 @@ export interface operations {
                         /** @enum {string} */
                         priority: "LOW" | "NORMAL" | "HIGH" | "URGENT";
                         publicOutcome: string | null;
+                        reasonId: string | null;
                         revision: number;
                         /** @enum {string} */
                         sourceKind: "ACCOUNT" | "WORKSPACE" | "BEHAVIOR" | "TASK" | "NOTE" | "MESSAGE";
@@ -16676,6 +16751,7 @@ export interface operations {
                         /** @enum {string} */
                         priority: "LOW" | "NORMAL" | "HIGH" | "URGENT";
                         publicOutcome: string | null;
+                        reasonId: string | null;
                         revision: number;
                         /** @enum {string} */
                         sourceKind: "ACCOUNT" | "WORKSPACE" | "BEHAVIOR" | "TASK" | "NOTE" | "MESSAGE";
@@ -16795,6 +16871,7 @@ export interface operations {
                         /** @enum {string} */
                         priority: "LOW" | "NORMAL" | "HIGH" | "URGENT";
                         publicOutcome: string | null;
+                        reasonId: string | null;
                         revision: number;
                         /** @enum {string} */
                         sourceKind: "ACCOUNT" | "WORKSPACE" | "BEHAVIOR" | "TASK" | "NOTE" | "MESSAGE";
@@ -17064,6 +17141,382 @@ export interface operations {
             };
         };
     };
+    platformAdminP4_get_moderation_reasons: {
+        parameters: {
+            query: {
+                after?: string;
+                kind?: "ACCOUNT" | "WORKSPACE" | "BEHAVIOR" | "TASK" | "NOTE" | "MESSAGE";
+                limit: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized P2 result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            archivedAt: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** @default null */
+                            description: string | null;
+                            /** @default true */
+                            enabled: boolean;
+                            /** Format: uuid */
+                            id: string;
+                            key: string;
+                            name: string;
+                            /** @default 0 */
+                            position: number;
+                            revision: number;
+                            targetKinds: ("ACCOUNT" | "WORKSPACE" | "BEHAVIOR" | "TASK" | "NOTE" | "MESSAGE")[];
+                            /** @default [] */
+                            translations: {
+                                description: string | null;
+                                /** @enum {string} */
+                                locale: "en" | "fa";
+                                name: string;
+                            }[];
+                        }[];
+                        nextCursor: string | null;
+                    };
+                };
+            };
+            /** @description Safe API error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    platformAdminP4_post_moderation_reasons: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @default null */
+                    description: string | null;
+                    /** @default true */
+                    enabled: boolean;
+                    key: string;
+                    name: string;
+                    /** @default 0 */
+                    position: number;
+                    reason: string;
+                    targetKinds: ("ACCOUNT" | "WORKSPACE" | "BEHAVIOR" | "TASK" | "NOTE" | "MESSAGE")[];
+                    /** @default [] */
+                    translations: {
+                        description: string | null;
+                        /** @enum {string} */
+                        locale: "en" | "fa";
+                        name: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description Authorized P2 result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        archivedAt: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** @default null */
+                        description: string | null;
+                        /** @default true */
+                        enabled: boolean;
+                        /** Format: uuid */
+                        id: string;
+                        key: string;
+                        name: string;
+                        /** @default 0 */
+                        position: number;
+                        revision: number;
+                        targetKinds: ("ACCOUNT" | "WORKSPACE" | "BEHAVIOR" | "TASK" | "NOTE" | "MESSAGE")[];
+                        /** @default [] */
+                        translations: {
+                            description: string | null;
+                            /** @enum {string} */
+                            locale: "en" | "fa";
+                            name: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description Safe API error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    platformAdminP4_patch_moderation_reasons__id: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    archived: boolean;
+                    /** @default null */
+                    description: string | null;
+                    /** @default true */
+                    enabled: boolean;
+                    name: string;
+                    /** @default 0 */
+                    position: number;
+                    reason: string;
+                    revision: number;
+                    targetKinds: ("ACCOUNT" | "WORKSPACE" | "BEHAVIOR" | "TASK" | "NOTE" | "MESSAGE")[];
+                    /** @default [] */
+                    translations: {
+                        description: string | null;
+                        /** @enum {string} */
+                        locale: "en" | "fa";
+                        name: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description Authorized P2 result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        archivedAt: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** @default null */
+                        description: string | null;
+                        /** @default true */
+                        enabled: boolean;
+                        /** Format: uuid */
+                        id: string;
+                        key: string;
+                        name: string;
+                        /** @default 0 */
+                        position: number;
+                        revision: number;
+                        targetKinds: ("ACCOUNT" | "WORKSPACE" | "BEHAVIOR" | "TASK" | "NOTE" | "MESSAGE")[];
+                        /** @default [] */
+                        translations: {
+                            description: string | null;
+                            /** @enum {string} */
+                            locale: "en" | "fa";
+                            name: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description Safe API error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     platformAdminP4_post_moderation_reports: {
         parameters: {
             query?: never;
@@ -17105,6 +17558,7 @@ export interface operations {
                         /** @enum {string} */
                         priority: "LOW" | "NORMAL" | "HIGH" | "URGENT";
                         publicOutcome: string | null;
+                        reasonId: string | null;
                         revision: number;
                         /** @enum {string} */
                         sourceKind: "ACCOUNT" | "WORKSPACE" | "BEHAVIOR" | "TASK" | "NOTE" | "MESSAGE";
@@ -23268,6 +23722,385 @@ export interface operations {
             };
         };
     };
+    platformAdminP4_get_support_categories: {
+        parameters: {
+            query: {
+                after?: string;
+                limit: number;
+                queueId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authorized P2 result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            archivedAt: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** @default null */
+                            description: string | null;
+                            /** @default true */
+                            enabled: boolean;
+                            /** Format: uuid */
+                            id: string;
+                            key: string;
+                            name: string;
+                            /** @default 0 */
+                            position: number;
+                            /** Format: uuid */
+                            queueId: string;
+                            revision: number;
+                            /** @default [] */
+                            translations: {
+                                description: string | null;
+                                /** @enum {string} */
+                                locale: "en" | "fa";
+                                name: string;
+                            }[];
+                        }[];
+                        nextCursor: string | null;
+                    };
+                };
+            };
+            /** @description Safe API error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    platformAdminP4_post_support_categories: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @default null */
+                    description: string | null;
+                    /** @default true */
+                    enabled: boolean;
+                    key: string;
+                    name: string;
+                    /** @default 0 */
+                    position: number;
+                    /** Format: uuid */
+                    queueId: string;
+                    reason: string;
+                    /** @default [] */
+                    translations: {
+                        description: string | null;
+                        /** @enum {string} */
+                        locale: "en" | "fa";
+                        name: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description Authorized P2 result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        archivedAt: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** @default null */
+                        description: string | null;
+                        /** @default true */
+                        enabled: boolean;
+                        /** Format: uuid */
+                        id: string;
+                        key: string;
+                        name: string;
+                        /** @default 0 */
+                        position: number;
+                        /** Format: uuid */
+                        queueId: string;
+                        revision: number;
+                        /** @default [] */
+                        translations: {
+                            description: string | null;
+                            /** @enum {string} */
+                            locale: "en" | "fa";
+                            name: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description Safe API error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    platformAdminP4_patch_support_categories__id: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    archived: boolean;
+                    /** @default null */
+                    description: string | null;
+                    /** @default true */
+                    enabled: boolean;
+                    name: string;
+                    /** @default 0 */
+                    position: number;
+                    reason: string;
+                    revision: number;
+                    /** @default [] */
+                    translations: {
+                        description: string | null;
+                        /** @enum {string} */
+                        locale: "en" | "fa";
+                        name: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description Authorized P2 result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        archivedAt: string | null;
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** @default null */
+                        description: string | null;
+                        /** @default true */
+                        enabled: boolean;
+                        /** Format: uuid */
+                        id: string;
+                        key: string;
+                        name: string;
+                        /** @default 0 */
+                        position: number;
+                        /** Format: uuid */
+                        queueId: string;
+                        revision: number;
+                        /** @default [] */
+                        translations: {
+                            description: string | null;
+                            /** @enum {string} */
+                            locale: "en" | "fa";
+                            name: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description Safe API error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Safe API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     platformAdminP4_get_support_notices: {
         parameters: {
             query: {
@@ -23784,6 +24617,7 @@ export interface operations {
                             archivedAt: string | null;
                             assigneeAdminId: string | null;
                             category: string;
+                            categoryId: string | null;
                             /** Format: date-time */
                             createdAt: string;
                             feedback: number | null;
@@ -23904,16 +24738,20 @@ export interface operations {
                         archivedAt: string | null;
                         assigneeAdminId: string | null;
                         category: string;
+                        categoryId: string | null;
                         /** Format: date-time */
                         createdAt: string;
                         evidence: {
                             /** Format: date-time */
                             createdAt: string;
+                            downloadEligible: boolean;
                             filename: string;
                             /** Format: uuid */
                             id: string;
                             mediaType: string;
                             size: number;
+                            /** @enum {string} */
+                            status: "PROCESSING" | "SCAN_PENDING" | "AVAILABLE" | "UNAVAILABLE";
                         }[];
                         feedback: number | null;
                         history: {
@@ -24054,6 +24892,7 @@ export interface operations {
                         archivedAt: string | null;
                         assigneeAdminId: string | null;
                         category: string;
+                        categoryId: string | null;
                         /** Format: date-time */
                         createdAt: string;
                         feedback: number | null;
@@ -24180,6 +25019,7 @@ export interface operations {
                         archivedAt: string | null;
                         assigneeAdminId: string | null;
                         category: string;
+                        categoryId: string | null;
                         /** Format: date-time */
                         createdAt: string;
                         feedback: number | null;
@@ -24390,6 +25230,7 @@ export interface operations {
                         archivedAt: string | null;
                         assigneeAdminId: string | null;
                         category: string;
+                        categoryId: string | null;
                         /** Format: date-time */
                         createdAt: string;
                         feedback: number | null;
@@ -24512,6 +25353,7 @@ export interface operations {
                         archivedAt: string | null;
                         assigneeAdminId: string | null;
                         category: string;
+                        categoryId: string | null;
                         /** Format: date-time */
                         createdAt: string;
                         feedback: number | null;
@@ -28222,8 +29064,8 @@ export interface operations {
     };
     platformAdminManagement_get_workspaces_retention_policies: {
         parameters: {
-            query?: {
-                context?: "TEAM" | "COMPANY";
+            query: {
+                context: "TEAM" | "COMPANY" | "PERSONAL";
             };
             header?: never;
             path?: never;
@@ -28238,8 +29080,8 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
-                        items: {
-                            applicableContexts: ("PROJECT" | "TEAM" | "COMPANY" | "CONVERSATION" | "MEETING" | "SOCIAL_GROUP")[];
+                        items: ({
+                            applicableContexts: ("PERSONAL" | "PROJECT" | "TEAM" | "COMPANY" | "CONVERSATION" | "MEETING" | "SOCIAL_GROUP")[];
                             classRules: {
                                 accessAuditLifecycle: {
                                     /** @enum {string} */
@@ -28271,7 +29113,28 @@ export interface operations {
                             createdAt: string;
                             marketScope: string;
                             version: string;
-                        }[];
+                        } | {
+                            /** @constant */
+                            accountDeletionGraceDays: 7;
+                            applicableContexts: [
+                                "PERSONAL"
+                            ];
+                            /** @constant */
+                            automaticResourceDeletion: false;
+                            /** @constant */
+                            backupExpiryMaximumDays: 30;
+                            /** @constant */
+                            marketScope: "OWNER_APPROVED_PERSONAL";
+                            resourceRules: {
+                                /** @enum {string} */
+                                behavior: "RECOVERABLE_DELETE" | "SOFT_DELETE" | "ARCHIVE" | "PERMANENT_DELETE" | "NO_DELETE" | "STATE_TRANSITION";
+                                recoveryDays: 7 | null;
+                                resource: string;
+                            }[];
+                            /** @constant */
+                            retentionAcknowledgementRequired: true;
+                            version: string;
+                        })[];
                     };
                 };
             };

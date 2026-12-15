@@ -29,7 +29,7 @@ const moduleLabels = [
   'Platform Settings and Maintenance',
   'Product Analytics',
 ];
-let matrix = `# Platform Admin API integration matrix\n\nGenerated with \`node scripts/integration-matrix.mjs\`. Backend revision: \`${catalog.revision}\`.\n\n212 distinct Admin operations; 22 modules; 112 specification routes and three system pages.\nAll rows are implemented and contract-connected. Local verification means generated schema/permission/transport and unit/component checks; it does not establish provisioned backend behavior. **Live-verified: 0/212.**\n\n## Module mapping\n\n| Module | Distinct operations (shared operations included) | Status |\n|---|---:|---|\n`;
+let matrix = `# Platform Admin API integration matrix\n\nGenerated with \`node scripts/integration-matrix.mjs\`. Backend revision: \`${catalog.revision}\`.\n\n${catalog.operations.length} distinct Admin operations; 22 modules; ${routes.filter((r) => r.mod !== 'system').length} application routes and three system pages.\nAll rows are implemented and contract-connected. Local verification means generated schema/permission/transport and unit/component checks; it does not establish provisioned backend behavior. Live evidence is recorded separately in [admin-final-operation-matrix.md](admin-final-operation-matrix.md) and the historical [platform-admin-live-api-matrix.md](platform-admin-live-api-matrix.md).\n\n## Module mapping\n\n| Module | Distinct operations (shared operations included) | Status |\n|---|---:|---|\n`;
 for (const number of modules)
   matrix += `| ${number} ${moduleLabels[Number(number) - 1]} | ${catalog.operations.filter((op) => op.modules.includes(number)).length} | Contract-connected; Live verification pending |\n`;
 matrix +=
@@ -131,4 +131,6 @@ for (const route of routes) {
   };
 }
 if (!process.argv.includes('--check')) writeFileSync('docs/coverage-status.json', `${JSON.stringify(status, null, 2)}\n`);
-console.log('Integration matrix verified: 212/212 operations, 22/22 modules, 115 routes accounted for.');
+console.log(
+  `Integration matrix ${process.argv.includes('--check') ? 'verified' : 'generated'}: ${catalog.operations.length}/${catalog.operations.length} operations, 22/22 modules, ${routes.length} routes accounted for.`,
+);

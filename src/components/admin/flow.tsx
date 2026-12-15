@@ -62,6 +62,8 @@ export interface FlowSpec {
   onDone?: (o: FlowOutcome) => void;
   /** Called on 409/412 to refetch the latest server state. */
   onConflict?: () => void;
+  /** Explains a 409 that may not be a stale revision (for example a duplicate key); return null for the default revision copy. */
+  conflictMessage?: (f: ApiFailure) => TKey | null;
 }
 
 interface FlowApi {
@@ -302,12 +304,24 @@ function FlowDialog({ spec, onClose }: { spec: FlowSpec; onClose: () => void }) 
           {t('Fix these before submitting')}: {formErrors.map(([k, c]) => `${t(FIELD_LABELS[k] ?? k)} (${c})`).join(' · ')}
         </Box>
       ) : null}
-      {failure ? <FlowFailure f={failure} onConflict={spec.onConflict} close={onClose} tf={tf} /> : null}
+      {failure ? <FlowFailure f={failure} onConflict={spec.onConflict} conflictMessage={spec.conflictMessage} close={onClose} tf={tf} /> : null}
     </Dialog>
   );
 }
 
-function FlowFailure({ f, onConflict, close, tf }: { f: ApiFailure; onConflict?: () => void; close: () => void; tf: (s: TKey, v: Record<string, string | number>) => string }) {
+function FlowFailure({
+  f,
+  onConflict,
+  conflictMessage,
+  close,
+  tf,
+}: {
+  f: ApiFailure;
+  onConflict?: () => void;
+  conflictMessage?: (f: ApiFailure) => TKey | null;
+  close: () => void;
+  tf: (s: TKey, v: Record<string, string | number>) => string;
+}) {
   const { t } = useI18n();
   switch (f.kind) {
     case 'validation':
@@ -316,7 +330,8 @@ function FlowFailure({ f, onConflict, close, tf }: { f: ApiFailure; onConflict?:
           <b>{t('Validation failed (422).')}</b> {t('Your input is kept.')}
         </Box>
       );
-    case 'conflict':
+    case 'conflict': {
+      const specific = conflictMessage?.(f);
       return (
         <Box
           tone="warning"
@@ -335,9 +350,18 @@ function FlowFailure({ f, onConflict, close, tf }: { f: ApiFailure; onConflict?:
             ) : undefined
           }
         >
-          <b>{t('Someone else changed this record (409 revision conflict).')}</b> {t('Your changes were not saved. Compare the current server state, then reapply.')}
+          {specific ? (
+            <>
+              <b>{t('The server rejected this change (409).')}</b> {t(specific)}
+            </>
+          ) : (
+            <>
+              <b>{t('Someone else changed this record (409 revision conflict).')}</b> {t('Your changes were not saved. Compare the current server state, then reapply.')}
+            </>
+          )}
         </Box>
       );
+    }
     case 'forbidden':
       return (
         <Box tone="danger" action={<GoLink label="Sign in again" />}>

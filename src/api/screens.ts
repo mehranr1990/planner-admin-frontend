@@ -7,6 +7,8 @@ export interface ScreenBinding {
   category?: 'FLAG' | 'PRODUCT' | 'SETTING';
   section?: string;
   approvalAction?: string;
+  /** The page runs its own typed adapter workflow in every data mode instead of the generic contract screen. */
+  dedicated?: boolean;
 }
 const binding = (reads: string[] = [], actions: string[] = [], extra: Omit<ScreenBinding, 'reads' | 'actions'> = {}): ScreenBinding => ({
   reads,
@@ -68,6 +70,10 @@ const config = (category: ScreenBinding['category']) =>
     ],
     { category },
   );
+const productDefaults =
+  'tasks.defaultPriority applies only when a new task omits a priority; existing tasks and explicit choices never change. uploads.maxBytes is enforced when an upload is admitted; existing larger files are counted in the preview impact but never removed. Disabling tasks or files stops new work only; reads and cleanup continue.';
+const localeDefault =
+  'platform.locale applies only to accounts whose language is still implicit. Explicit and historical account preferences are never overwritten.';
 const customers = ['GET commerce/customers'];
 const customerNotice =
   'Choose the exact commercial customer before loading subscriptions or financial records. Logical Team scopes remain separate from Company storage scopes.';
@@ -142,7 +148,11 @@ export const SCREEN_BINDINGS: Record<string, ScreenBinding> = {
   '/privacy': retention,
   '/privacy/requests': deletion,
   '/privacy/requests/[requestId]': deletion,
-  '/privacy/policies': retention,
+  '/privacy/policies': {
+    ...retention,
+    notice:
+      'Personal accounts follow the owner-approved policy supplied by the server. A deleted account is recoverable only during its deletion grace period; backup expiry is a separate limit and never restores an erased account.',
+  },
   '/privacy/deletions': deletion,
   '/privacy/exports': binding([], [], {
     notice:
@@ -229,12 +239,21 @@ export const SCREEN_BINDINGS: Record<string, ScreenBinding> = {
       'POST support/tickets/{id}/archive',
       'GET support/tickets/{id}/evidence',
     ],
+    {
+      notice:
+        'Category shows the name captured when the ticket was filed; a catalog reference exists only for catalog-backed tickets. Evidence downloads only when the server marks it eligible after scanning.',
+    },
   ),
   '/support/queues': {
     ...engagement('SUPPORT'),
     reads: ['GET support/queues', 'GET engagement/policies'],
     actions: ['POST support/queues', 'PATCH support/queues/{id}', ...engagement('SUPPORT').actions],
   },
+  '/support/categories': binding(
+    ['GET support/categories', 'GET support/queues'],
+    ['POST support/categories', 'PATCH support/categories/{id}'],
+    { dedicated: true },
+  ),
   '/support/reports': binding([], [], {
     notice:
       'Independent aggregate support reports are outside the approved contract. Current ticket pages cannot establish platform-wide SLA or satisfaction totals.',
@@ -251,12 +270,19 @@ export const SCREEN_BINDINGS: Record<string, ScreenBinding> = {
       'POST moderation/cases/{id}/state',
       'POST moderation/cases/{id}/penalty',
     ],
+    {
+      notice:
+        'Category shows the reason captured when the case was reported; a reason reference exists only for catalog-backed reports. Case metadata never grants content access; content and evidence use separately audited operations.',
+    },
   ),
   '/moderation/appeals': binding(
     ['GET moderation/cases', 'GET moderation/cases/{id}'],
     ['POST moderation/cases/{id}/state', 'POST moderation/cases/{id}/penalty'],
     { notice: 'Appeals use case state and require a different authorized reviewer. Reported content remains case-bound.' },
   ),
+  '/moderation/reasons': binding(['GET moderation/reasons'], ['POST moderation/reasons', 'PATCH moderation/reasons/{id}'], {
+    dedicated: true,
+  }),
   '/moderation/policies': engagement('MODERATION'),
   '/plans': products,
   '/plans/new': products,
@@ -331,11 +357,11 @@ export const SCREEN_BINDINGS: Record<string, ScreenBinding> = {
     category: 'FLAG',
   }),
   '/feature-flags/rollouts': config('FLAG'),
-  '/configuration': config('PRODUCT'),
-  '/configuration/[key]': config('PRODUCT'),
+  '/configuration': { ...config('PRODUCT'), notice: productDefaults },
+  '/configuration/[key]': { ...config('PRODUCT'), notice: productDefaults },
   '/configuration/changes': config('PRODUCT'),
-  '/settings': config('SETTING'),
-  '/settings/general': config('SETTING'),
+  '/settings': { ...config('SETTING'), notice: localeDefault },
+  '/settings/general': { ...config('SETTING'), notice: localeDefault },
   '/settings/maintenance': {
     ...config('SETTING'),
     reads: [...config('SETTING').reads, 'GET configuration/versions/{id}/readiness', 'GET configuration/versions/{id}/reopen-schedule'],

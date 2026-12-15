@@ -54,10 +54,10 @@ try {
   tests = { status: 'No final test report' };
 }
 const summary = {
-  backendRevision: '7f8582224af97d713ae6c09183917f38ce1db48d',
+  backendRevision: JSON.parse(readFileSync('src/api/catalog.json', 'utf8')).revision,
   tests,
   gates: results,
-  liveVerifiedOperations: 0,
+  liveVerification: 'Recorded per operation in docs/admin-final-operation-matrix.md; local gates are not live evidence.',
   e2e: 'Not created or run',
   deployment: 'Not performed',
 };

@@ -94,3 +94,18 @@ export interface MutationOptions {
 export interface ReadOptions {
   signal?: AbortSignal;
 }
+
+/* ---- P4 engagement catalogs (C04/C05) ---- */
+export type SupportQueueList = Json<'platformAdminP4_get_support_queues'>;
+export type SupportQueue = SupportQueueList['items'][number];
+export type SupportCategoryQuery = Query<'platformAdminP4_get_support_categories'>;
+export type SupportCategoryPage = Json<'platformAdminP4_get_support_categories'>;
+export type SupportCategory = SupportCategoryPage['items'][number];
+export type SupportCategoryCreateBody = Body<'platformAdminP4_post_support_categories'>;
+export type SupportCategoryPatchBody = Body<'platformAdminP4_patch_support_categories__id'>;
+export type ModerationReasonQuery = Query<'platformAdminP4_get_moderation_reasons'>;
+export type ModerationReasonPage = Json<'platformAdminP4_get_moderation_reasons'>;
+export type ModerationReason = ModerationReasonPage['items'][number];
+export type ModerationReasonCreateBody = Body<'platformAdminP4_post_moderation_reasons'>;
+export type ModerationReasonPatchBody = Body<'platformAdminP4_patch_moderation_reasons__id'>;
+export type ModerationTargetKind = ModerationReason['targetKinds'][number];

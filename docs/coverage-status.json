@@ -1,6 +1,6 @@
 {
-  "contractCommit": "7f8582224af97d713ae6c09183917f38ce1db48d",
-  "contractOps": 212,
+  "contractCommit": "6a4456d1410e94d97a06e2b47852f64051adf2cd",
+  "contractOps": 218,
   "routes": {
     "/auth/sign-in": {
       "mock": true,
@@ -220,7 +220,7 @@
       "localComponent": true
     },
     "/privacy/policies": {
-      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "pending": "Personal accounts follow the owner-approved policy supplied by the server. A deleted account is recoverable only during its deletion grace period; backup expiry is a separate limit and never restores an erased account.",
       "contract": true,
       "live": false,
       "mock": true,
@@ -410,7 +410,7 @@
     },
     "/support/[ticketId]": {
       "mock": true,
-      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "pending": "Category shows the name captured when the ticket was filed; a catalog reference exists only for catalog-backed tickets. Evidence downloads only when the server marks it eligible after scanning.",
       "contract": true,
       "live": false,
       "localComponent": true
@@ -438,7 +438,7 @@
     },
     "/moderation/[caseId]": {
       "mock": true,
-      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "pending": "Category shows the reason captured when the case was reported; a reason reference exists only for catalog-backed reports. Case metadata never grants content access; content and evidence use separately audited operations.",
       "contract": true,
       "live": false,
       "localComponent": true
@@ -675,14 +675,14 @@
       "localComponent": true
     },
     "/configuration": {
-      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "pending": "tasks.defaultPriority applies only when a new task omits a priority; existing tasks and explicit choices never change. uploads.maxBytes is enforced when an upload is admitted; existing larger files are counted in the preview impact but never removed. Disabling tasks or files stops new work only; reads and cleanup continue.",
       "contract": true,
       "live": false,
       "mock": true,
       "localComponent": true
     },
     "/configuration/[key]": {
-      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "pending": "tasks.defaultPriority applies only when a new task omits a priority; existing tasks and explicit choices never change. uploads.maxBytes is enforced when an upload is admitted; existing larger files are counted in the preview impact but never removed. Disabling tasks or files stops new work only; reads and cleanup continue.",
       "contract": true,
       "live": false,
       "mock": true,
@@ -696,14 +696,14 @@
       "localComponent": true
     },
     "/settings": {
-      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "pending": "platform.locale applies only to accounts whose language is still implicit. Explicit and historical account preferences are never overwritten.",
       "contract": true,
       "live": false,
       "mock": true,
       "localComponent": true
     },
     "/settings/general": {
-      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix.",
+      "pending": "platform.locale applies only to accounts whose language is still implicit. Explicit and historical account preferences are never overwritten.",
       "contract": true,
       "live": false,
       "mock": true,
@@ -806,6 +806,20 @@
       "pending": "",
       "mock": true,
       "localComponent": true
+    },
+    "/support/categories": {
+      "mock": true,
+      "localComponent": true,
+      "contract": true,
+      "live": false,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix."
+    },
+    "/moderation/reasons": {
+      "mock": true,
+      "localComponent": true,
+      "contract": true,
+      "live": false,
+      "pending": "Contract-connected; provisioned backend Live verification pending. Optional prototype limits are recorded in the API matrix."
     }
   },
   "shared": "- [x] State matrix: loading, empty, data, partial (Unavailable metrics), not connected, 401, 403, 404, 409/412, 422/400, 429 (Retry-After countdown), 500 (request ID), offline (cached data + paused mutations), 503/maintenance, pending-approval, scheduled — `src/components/admin/page.tsx` (PageState, FailureBlock) and `flow.tsx` (mutation outcomes).\n- [x] AdminPageHeader (`Frame`), DataTable/FilterBar/Pager (`table.tsx`), StatusTimeline, DiffPreview, Stepper, KeyValueList, MetricCard (`primitives.tsx`), ReasonDialog + SensitiveActionConfirm + AsyncActionState (`flow.tsx`), PermissionGate (`ActBtn`, `useMutationBlock`, route 403), Drawer/Modal/Toast (`overlay.tsx`).\n- [x] DetailHeader, ExportAction (capability, scope, CSV hardening), VersionTimeline, charts (line/bar/hbars/heatmap), SuspensionFields (timezone → UTC) — `detail.tsx`, `charts.tsx`.\n- [x] PolicyEditor (draft → validate → simulate → publish/approval, rollback as new version) and provisional-page toolkit — `src/views/prov.tsx`; EvidenceAttachment (attach/download audited, never inline) on recovery, support, moderation and payment pages; MaintenanceNotice banner + read-only mutation blocking — `src/shell/Shell.tsx`, `src/core/maintenance.ts`; static fallback `/_fallback`.",

@@ -140,7 +140,9 @@ export const liveTransport: AdminTransport = {
   },
 
   workspaces: {
-    retentionPolicies: (context, r) => run('workspaces.retentionPolicies', client.GET('/api/v1/admin/workspaces/retention-policies', { params: { query: { context } }, signal: r?.signal })),
+    retentionPolicies: (context, r) =>
+      // openapi-fetch widens the Personal variant's one-element tuple; the body is already schema-validated in onResponse.
+      run('workspaces.retentionPolicies', client.GET('/api/v1/admin/workspaces/retention-policies', { params: { query: { context } }, signal: r?.signal })).then((d) => d as unknown as T.RetentionCatalog),
     list: (q, r) => run('workspaces.list', client.GET('/api/v1/admin/workspaces', { params: { query: q }, signal: r?.signal })),
     get: (id, r) => run('workspaces.get', client.GET('/api/v1/admin/workspaces/{id}', { params: { path: { id } }, signal: r?.signal })),
     create: (b, o) => run('workspaces.create', client.POST('/api/v1/admin/workspaces', { params: { header: idem(o) }, body: b })),
@@ -189,6 +191,34 @@ export const liveTransport: AdminTransport = {
       run(
         'workspaces.resendInvitation',
         client.POST('/api/v1/admin/workspaces/{id}/invitations/resend', { params: { path: { id }, header: idem(o) }, body: b }),
+      ),
+  },
+
+  catalogs: {
+    supportQueues: (r) => run('support.queues', client.GET('/api/v1/admin/support/queues', { signal: r?.signal })),
+    supportCategories: (q, r) =>
+      run('support.categories', client.GET('/api/v1/admin/support/categories', { params: { query: q }, signal: r?.signal })),
+    createSupportCategory: (b, o) =>
+      run(
+        'support.createCategory',
+        client.POST('/api/v1/admin/support/categories', { params: { header: { 'Idempotency-Key': o.idempotencyKey! } }, body: b }),
+      ),
+    updateSupportCategory: (id, b, o) =>
+      run(
+        'support.updateCategory',
+        client.PATCH('/api/v1/admin/support/categories/{id}', { params: { path: { id }, header: { 'Idempotency-Key': o.idempotencyKey! } }, body: b }),
+      ),
+    moderationReasons: (q, r) =>
+      run('moderation.reasons', client.GET('/api/v1/admin/moderation/reasons', { params: { query: q }, signal: r?.signal })),
+    createModerationReason: (b, o) =>
+      run(
+        'moderation.createReason',
+        client.POST('/api/v1/admin/moderation/reasons', { params: { header: { 'Idempotency-Key': o.idempotencyKey! } }, body: b }),
+      ),
+    updateModerationReason: (id, b, o) =>
+      run(
+        'moderation.updateReason',
+        client.PATCH('/api/v1/admin/moderation/reasons/{id}', { params: { path: { id }, header: { 'Idempotency-Key': o.idempotencyKey! } }, body: b }),
       ),
   },
 

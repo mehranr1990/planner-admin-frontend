@@ -6,8 +6,8 @@ import { SCREEN_BINDINGS } from '@/api/screens';
 import { isBackendPermission } from '@/lib/permissions';
 
 describe('route registry', () => {
-  it('contains the 112 spec routes plus 3 system screens', () => {
-    expect(ROUTES.filter((r) => r.mod !== 'system')).toHaveLength(112);
+  it('contains the 112 spec routes, 2 engagement catalog routes and 3 system screens', () => {
+    expect(ROUTES.filter((r) => r.mod !== 'system')).toHaveLength(114);
     expect(ROUTES.filter((r) => r.mod === 'system')).toHaveLength(3);
     expect(new Set(ROUTES.map((r) => r.path)).size).toBe(ROUTES.length);
   });

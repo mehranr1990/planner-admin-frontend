@@ -404,10 +404,10 @@ const rawTransport: AdminTransport = {
   },
 
   workspaces: {
-    async retentionPolicies() {
+    async retentionPolicies(context) {
       await step();
       requireFull('admin.workspaces.create');
-      return { items: [] };
+      return { items: context === 'PERSONAL' ? [MOCK_PERSONAL_POLICY] : [] };
     },
     async list(q, r) {
       await step(true, r?.signal);
@@ -565,6 +565,68 @@ const rawTransport: AdminTransport = {
     },
   },
 
+  catalogs: {
+    async supportQueues(r) {
+      await step(true, r?.signal);
+      requireFull('admin.support.read');
+      return { items: catalogs().queues };
+    },
+    async supportCategories(q, r) {
+      await step(true, r?.signal);
+      requireFull('admin.support.read');
+      return catalogPage(catalogs().categories.filter((c) => !q.queueId || c.queueId === q.queueId), q);
+    },
+    async createSupportCategory(b) {
+      await step();
+      requireFull('admin.support.configure', true);
+      requireReason(b);
+      const store = catalogs();
+      if (!store.queues.some((x) => x.id === b.queueId)) throw fail(404, 'not_found', 'NOT_FOUND');
+      uniqueKey(store.categories, b.key);
+      const row: T.SupportCategory = { ...catalogFields(b), key: b.key, queueId: b.queueId, id: catalogId(), archivedAt: null, revision: 0, createdAt: new Date().toISOString() };
+      store.categories.push(row);
+      return row;
+    },
+    async updateSupportCategory(id, b) {
+      await step();
+      requireFull('admin.support.configure', true);
+      requireReason(b);
+      const row = catalogs().categories.find((c) => c.id === id);
+      if (!row) throw fail(404, 'not_found', 'NOT_FOUND');
+      if (row.revision !== b.revision) throw fail(409, 'conflict', 'CONFLICT', 'Revision conflict');
+      Object.assign(row, catalogFields(b), { archivedAt: b.archived ? (row.archivedAt ?? new Date().toISOString()) : null, revision: row.revision + 1 });
+      return row;
+    },
+    async moderationReasons(q, r) {
+      await step(true, r?.signal);
+      requireFull('admin.moderation.read');
+      return catalogPage(catalogs().reasons.filter((x) => !q.kind || x.targetKinds.includes(q.kind)), q);
+    },
+    async createModerationReason(b) {
+      await step();
+      requireFull('admin.moderation.manage', true);
+      requireReason(b);
+      uniqueKey(catalogs().reasons, b.key);
+      const row: T.ModerationReason = { ...catalogFields(b), key: b.key, targetKinds: b.targetKinds, id: catalogId(), archivedAt: null, revision: 0, createdAt: new Date().toISOString() };
+      catalogs().reasons.push(row);
+      return row;
+    },
+    async updateModerationReason(id, b) {
+      await step();
+      requireFull('admin.moderation.manage', true);
+      requireReason(b);
+      const store = catalogs();
+      const row = store.reasons.find((x) => x.id === id);
+      if (!row) throw fail(404, 'not_found', 'NOT_FOUND');
+      if (row.revision !== b.revision) throw fail(409, 'conflict', 'CONFLICT', 'Revision conflict');
+      // Historical cases keep their reason; a target kind they use cannot be withdrawn. The API exposes only a generic CONFLICT.
+      if ((store.reasonUse.get(id) ?? []).some((kind) => !b.targetKinds.includes(kind)))
+        throw fail(409, 'conflict', 'CONFLICT', 'Reason target in use');
+      Object.assign(row, catalogFields(b), { targetKinds: b.targetKinds, archivedAt: b.archived ? (row.archivedAt ?? new Date().toISOString()) : null, revision: row.revision + 1 });
+      return row;
+    },
+  },
+
   provisional: {
     async read<R>(key: string, params?: Record<string, unknown>, r?: T.ReadOptions): Promise<R> {
       // Shell background reads (bell, maintenance banner) never consume the forced "Next mock response".
@@ -586,6 +648,94 @@ const rawTransport: AdminTransport = {
 };
 
 const revokedTokens = new Set<string>();
+
+/* Mirrors the Backend's single owner-approved Personal policy shape (synthetic version label). */
+const MOCK_PERSONAL_POLICY: T.RetentionCatalog['items'][number] = {
+  version: 'personal-mock-v1',
+  applicableContexts: ['PERSONAL'],
+  marketScope: 'OWNER_APPROVED_PERSONAL',
+  accountDeletionGraceDays: 7,
+  backupExpiryMaximumDays: 30,
+  retentionAcknowledgementRequired: true,
+  automaticResourceDeletion: false,
+  resourceRules: [
+    { resource: 'TASK', behavior: 'RECOVERABLE_DELETE', recoveryDays: 7 },
+    { resource: 'NOTE', behavior: 'SOFT_DELETE', recoveryDays: null },
+    { resource: 'HABIT', behavior: 'ARCHIVE', recoveryDays: null },
+    { resource: 'CAPTURE', behavior: 'STATE_TRANSITION', recoveryDays: null },
+    { resource: 'PRIVATE_FILE', behavior: 'PERMANENT_DELETE', recoveryDays: null },
+    { resource: 'HISTORICAL_RECORD', behavior: 'NO_DELETE', recoveryDays: null },
+  ],
+};
+
+/* Engagement catalogs: ordered by (position, id); the cursor is the last returned item ID, as on the server. */
+interface CatalogStore {
+  queues: T.SupportQueue[];
+  categories: T.SupportCategory[];
+  reasons: T.ModerationReason[];
+  reasonUse: Map<string, T.ModerationTargetKind[]>;
+}
+let catalogStore: CatalogStore | null = null;
+let catalogSeq = 0;
+const catalogId = () => `00000000-0000-4000-8000-${String(++catalogSeq).padStart(12, '0')}`;
+function catalogs(): CatalogStore {
+  if (catalogStore) return catalogStore;
+  const created = '2026-11-02T08:00:00.000Z';
+  const queues: T.SupportQueue[] = [
+    { id: catalogId(), name: 'General support', active: true, slaMinutes: 1440, revision: 3 },
+    { id: catalogId(), name: 'Billing', active: true, slaMinutes: 480, revision: 1 },
+    { id: catalogId(), name: 'Legacy intake', active: false, slaMinutes: 2880, revision: 5 },
+  ];
+  const item = (name: string, fa: string, key: string, position: number, extra: { enabled?: boolean; archivedAt?: string | null }) => ({
+    id: catalogId(),
+    key,
+    name,
+    description: null,
+    translations: [
+      { locale: 'en' as const, name, description: null },
+      { locale: 'fa' as const, name: fa, description: null },
+    ],
+    enabled: extra.enabled ?? true,
+    position,
+    archivedAt: extra.archivedAt ?? null,
+    revision: extra.archivedAt ? 2 : 0,
+    createdAt: created,
+  });
+  const categories: T.SupportCategory[] = [
+    { ...item('Account access', 'دسترسی به حساب', 'account.access', 10, {}), queueId: queues[0].id },
+    { ...item('Tasks and planning', 'وظایف و برنامه‌ریزی', 'personal.planning', 20, {}), queueId: queues[0].id },
+    { ...item('Invoices and payments', 'صورتحساب و پرداخت', 'billing.invoices', 10, {}), queueId: queues[1].id },
+    { ...item('Data export', 'خروجی داده', 'privacy.export', 30, { enabled: false }), queueId: queues[0].id },
+    { ...item('Old intake form', 'فرم قدیمی', 'legacy.intake', 40, { archivedAt: '2026-11-20T10:00:00.000Z' }), queueId: queues[2].id },
+  ];
+  const reasons: T.ModerationReason[] = [
+    { ...item('Spam or scam', 'هرزنامه یا کلاهبرداری', 'spam', 10, {}), targetKinds: ['ACCOUNT', 'MESSAGE', 'WORKSPACE'] },
+    { ...item('Harassment', 'آزار و اذیت', 'harassment', 20, {}), targetKinds: ['ACCOUNT', 'BEHAVIOR', 'MESSAGE'] },
+    { ...item('Inappropriate content', 'محتوای نامناسب', 'content.inappropriate', 30, {}), targetKinds: ['TASK', 'NOTE', 'MESSAGE'] },
+    { ...item('Impersonation', 'جعل هویت', 'impersonation', 40, { archivedAt: '2026-11-18T09:30:00.000Z' }), targetKinds: ['ACCOUNT'] },
+  ];
+  catalogStore = { queues, categories, reasons, reasonUse: new Map([[reasons[1].id, ['ACCOUNT', 'MESSAGE']]]) };
+  return catalogStore;
+}
+/** Tests: restore the deterministic catalog fixtures. */
+export function resetMockCatalogs(): void {
+  catalogStore = null;
+  catalogSeq = 0;
+}
+function catalogPage<X extends { id: string; position: number }>(rows: X[], q: { limit: number; after?: string }) {
+  const sorted = [...rows].sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
+  const start = q.after ? sorted.findIndex((x) => x.id === q.after) + 1 : 0;
+  if (q.after && start === 0) throw fail(409, 'conflict', 'CONFLICT');
+  const items = sorted.slice(start, start + q.limit);
+  return { items, nextCursor: start + q.limit < sorted.length ? items[items.length - 1].id : null };
+}
+/** Mutable catalog fields only; key, queue, reason and revision are never copied from a request. */
+function catalogFields(b: Pick<T.SupportCategoryPatchBody, 'name' | 'description' | 'translations' | 'enabled' | 'position'>) {
+  return { name: b.name, description: b.description, translations: b.translations, enabled: b.enabled, position: b.position };
+}
+function uniqueKey(rows: Array<{ key: string }>, key: string) {
+  if (rows.some((x) => x.key === key)) throw fail(409, 'conflict', 'CONFLICT', 'Key already exists');
+}
 
 /** Results cross a simulated network boundary: callers never share mutable references with the mock DB. */
 function cloneResults<T extends object>(o: T): T {

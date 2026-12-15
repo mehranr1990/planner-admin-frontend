@@ -21,6 +21,7 @@ import { Box, Ltr, PCard } from '@/components/admin/primitives';
 import { Pager, useCursor } from '@/components/admin/table';
 import { Fld, Inp } from '@/components/admin/forms';
 import { SystemEmailLogs } from './system-email-logs';
+import { PersonalRetentionPolicyCard } from './personal-retention';
 
 /** Resource identities, never display labels, determine which IDs may be carried between steps. */
 export function resultResource(op: Operation): string {
@@ -45,6 +46,10 @@ export function resultResource(op: Operation): string {
   if (idx >= 0) return path[idx - 1];
   if (['preview', 'run', 'check', 'repair', 'expire', 'query', 'compare', 'financial'].includes(path.at(-1)!)) return path.at(-2)!;
   return path.at(-1)!;
+}
+/** Downloads only evidence the server marks eligible; pending or unavailable files are never requested. */
+export function evidenceBlocked(op: Operation, record?: ServerRecord): boolean {
+  return op.path.endsWith('/evidence') && record?.downloadEligible === false;
 }
 function sharedDeletionRecovery(op: Operation, record?: ServerRecord): boolean {
   return relativePath(op) === 'privacy/deletion-requests/{id}/recover' && (record?.kind === 'TEAM' || record?.kind === 'COMPANY');
@@ -137,6 +142,13 @@ export function carryServerValues(op: Operation, base: FormRequest, selection?: 
   const singular = targetResource?.replace(/ies$/, 'y').replace(/s$/, '');
   const ref = row[`${singular}Id`];
   const parentPath = selection.input?.path?.id;
+  // Evidence rows carry their own ID; the parent ticket or case stays in the path.
+  if (
+    selection.resource === 'evidence' &&
+    typeof row.id === 'string' &&
+    op.parameters.some((p) => p.in === 'query' && p.name === 'evidenceId')
+  )
+    input.query = { ...input.query, evidenceId: row.id };
   if (op.parameters.some((p) => p.in === 'path' && p.name === 'id')) {
     if (typeof ref === 'string') input.path = { id: ref };
     else if (targetResource === selection.resource && typeof row.id === 'string') input.path = { id: row.id };
@@ -250,6 +262,7 @@ export function LiveScreen() {
           {!reads.length && !actions.length ? <span className="sub">{t('No approved action is available on this page.')}</span> : null}
         </div>
       </PCard>
+      {meta.path === '/privacy/policies' ? <PersonalRetentionPolicyCard /> : null}
       {emailScreen ? (
         <>
           <SystemEmailLogs />
@@ -261,6 +274,11 @@ export function LiveScreen() {
       {selection ? (
         <Dialog open wide title={t('Details')} onClose={() => setSelection(null)}>
           <ServerResult data={selection.record} />
+          {selection.record.downloadEligible === false ? (
+            <Box tone="warning">
+              {t('This evidence is not available for download yet or anymore. A pending or unavailable scan is not a malware finding.')}
+            </Box>
+          ) : null}
           <div className="row wrap" style={{ gap: 8 }}>
             {[...reads, ...actions].map((op) => (
               <ActBtn
@@ -268,6 +286,7 @@ export function LiveScreen() {
                 label={operationLabel(op, lang)}
                 perm={op.capability}
                 maintenanceExempt={maintenanceControl(op)}
+                disabled={evidenceBlocked(op, selection.record)}
                 onClick={() => open(op, selection)}
               />
             ))}

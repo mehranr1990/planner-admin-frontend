@@ -1,9 +1,9 @@
 # Platform Admin API integration matrix
 
-Generated with `node scripts/integration-matrix.mjs`. Backend revision: `7f8582224af97d713ae6c09183917f38ce1db48d`.
+Generated with `node scripts/integration-matrix.mjs`. Backend revision: `6a4456d1410e94d97a06e2b47852f64051adf2cd`.
 
-212 distinct Admin operations; 22 modules; 112 specification routes and three system pages.
-All rows are implemented and contract-connected. Local verification means generated schema/permission/transport and unit/component checks; it does not establish provisioned backend behavior. **Live-verified: 0/212.**
+218 distinct Admin operations; 22 modules; 114 application routes and three system pages.
+All rows are implemented and contract-connected. Local verification means generated schema/permission/transport and unit/component checks; it does not establish provisioned backend behavior. Live evidence is recorded separately in [admin-final-operation-matrix.md](admin-final-operation-matrix.md) and the historical [platform-admin-live-api-matrix.md](platform-admin-live-api-matrix.md).
 
 ## Module mapping
 
@@ -22,8 +22,8 @@ All rows are implemented and contract-connected. Local verification means genera
 | 11 Storage | 7 | Contract-connected; Live verification pending |
 | 12 Backup and Restore | 9 | Contract-connected; Live verification pending |
 | 13 Email and Push Communications | 18 | Contract-connected; Live verification pending |
-| 14 Support Tickets | 15 | Contract-connected; Live verification pending |
-| 15 Moderation | 12 | Contract-connected; Live verification pending |
+| 14 Support Tickets | 18 | Contract-connected; Live verification pending |
+| 15 Moderation | 15 | Contract-connected; Live verification pending |
 | 16 Plans and Entitlements | 13 | Contract-connected; Live verification pending |
 | 17 Subscriptions | 16 | Contract-connected; Live verification pending |
 | 18 Billing and Financial Operations | 22 | Contract-connected; Live verification pending |
@@ -153,6 +153,9 @@ All rows are implemented and contract-connected. Local verification means genera
 | `platformAdminP4_post_moderation_cases__id_state` | POST `/api/v1/admin/moderation/cases/{id}/state` | `admin.moderation.manage` | SUPER_ADMIN, SECURITY_REVIEWER | `/moderation/[caseId]`, `/moderation/appeals` | Implemented; contract-connected; shared local checks | Not Live-verified |
 | `platformAdminP4_get_moderation_escalations` | GET `/api/v1/admin/moderation/escalations` | `admin.security.read` | SUPER_ADMIN, SECURITY_REVIEWER | `/security`, `/moderation` | Implemented; contract-connected; shared local checks | Not Live-verified |
 | `platformAdminP4_post_moderation_escalations__id_read` | POST `/api/v1/admin/moderation/escalations/{id}/read` | `admin.security.read` | SUPER_ADMIN, SECURITY_REVIEWER | `/security`, `/moderation` | Implemented; contract-connected; shared local checks | Not Live-verified |
+| `platformAdminP4_get_moderation_reasons` | GET `/api/v1/admin/moderation/reasons` | `admin.moderation.read` | SUPER_ADMIN, SECURITY_REVIEWER | `/moderation/reasons` | Implemented; contract-connected; shared local checks | Not Live-verified |
+| `platformAdminP4_post_moderation_reasons` | POST `/api/v1/admin/moderation/reasons` | `admin.moderation.manage` | SUPER_ADMIN, SECURITY_REVIEWER | `/moderation/reasons` | Implemented; contract-connected; shared local checks | Not Live-verified |
+| `platformAdminP4_patch_moderation_reasons__id` | PATCH `/api/v1/admin/moderation/reasons/{id}` | `admin.moderation.manage` | SUPER_ADMIN, SECURITY_REVIEWER | `/moderation/reasons` | Implemented; contract-connected; shared local checks | Not Live-verified |
 | `platformAdminP4_post_moderation_reports` | POST `/api/v1/admin/moderation/reports` | `admin.moderation.report` | SUPER_ADMIN, SECURITY_REVIEWER | `/moderation` | Implemented; contract-connected; shared local checks | Not Live-verified |
 | `platformAdminP3_get_operations_backups` | GET `/api/v1/admin/operations/backups` | `admin.backups.read` | SUPER_ADMIN | `/operations/backups` | Implemented; contract-connected; shared local checks | Not Live-verified |
 | `platformAdminP3_post_operations_backups` | POST `/api/v1/admin/operations/backups` | `admin.backups.request` | SUPER_ADMIN | `/operations/backups` | Implemented; contract-connected; shared local checks | Not Live-verified |
@@ -206,9 +209,12 @@ All rows are implemented and contract-connected. Local verification means genera
 | `platformAdminP2_get_security_users__id_sessions` | GET `/api/v1/admin/security/users/{id}/sessions` | `admin.security.user_sessions.read` | SUPER_ADMIN, SECURITY_REVIEWER | `/security/sessions` | Implemented; contract-connected; shared local checks | Not Live-verified |
 | `platformAdminP2_post_security_users__id_unblock_login` | POST `/api/v1/admin/security/users/{id}/unblock-login` | `admin.security.user_login.restrict` | SUPER_ADMIN, SECURITY_REVIEWER | `/security/sessions` | Implemented; contract-connected; shared local checks | Not Live-verified |
 | `platformAdminSession` | GET `/api/v1/admin/session` | `admin.session.read` | SUPER_ADMIN, SUPPORT, SECURITY_REVIEWER, BILLING_MANAGER | `/account/profile`, `/account/security` | Implemented; contract-connected; shared local checks | Not Live-verified |
+| `platformAdminP4_get_support_categories` | GET `/api/v1/admin/support/categories` | `admin.support.read` | SUPER_ADMIN, SUPPORT | `/support/categories` | Implemented; contract-connected; shared local checks | Not Live-verified |
+| `platformAdminP4_post_support_categories` | POST `/api/v1/admin/support/categories` | `admin.support.configure` | SUPER_ADMIN | `/support/categories` | Implemented; contract-connected; shared local checks | Not Live-verified |
+| `platformAdminP4_patch_support_categories__id` | PATCH `/api/v1/admin/support/categories/{id}` | `admin.support.configure` | SUPER_ADMIN | `/support/categories` | Implemented; contract-connected; shared local checks | Not Live-verified |
 | `platformAdminP4_get_support_notices` | GET `/api/v1/admin/support/notices` | `admin.support.read` | SUPER_ADMIN, SUPPORT | `/support` | Implemented; contract-connected; shared local checks | Not Live-verified |
 | `platformAdminP4_post_support_notices__id_read` | POST `/api/v1/admin/support/notices/{id}/read` | `admin.support.read` | SUPER_ADMIN, SUPPORT | `/support` | Implemented; contract-connected; shared local checks | Not Live-verified |
-| `platformAdminP4_get_support_queues` | GET `/api/v1/admin/support/queues` | `admin.support.read` | SUPER_ADMIN, SUPPORT | `/support/queues` | Implemented; contract-connected; shared local checks | Not Live-verified |
+| `platformAdminP4_get_support_queues` | GET `/api/v1/admin/support/queues` | `admin.support.read` | SUPER_ADMIN, SUPPORT | `/support/queues`, `/support/categories` | Implemented; contract-connected; shared local checks | Not Live-verified |
 | `platformAdminP4_post_support_queues` | POST `/api/v1/admin/support/queues` | `admin.support.configure` | SUPER_ADMIN | `/support/queues` | Implemented; contract-connected; shared local checks | Not Live-verified |
 | `platformAdminP4_patch_support_queues__id` | PATCH `/api/v1/admin/support/queues/{id}` | `admin.support.configure` | SUPER_ADMIN | `/support/queues` | Implemented; contract-connected; shared local checks | Not Live-verified |
 | `platformAdminP4_get_support_tickets` | GET `/api/v1/admin/support/tickets` | `admin.support.read` | SUPER_ADMIN, SUPPORT | `/support` | Implemented; contract-connected; shared local checks | Not Live-verified |
@@ -247,7 +253,7 @@ All rows are implemented and contract-connected. Local verification means genera
 | `platformAdminManagement_post_workspaces__id_owner_transfers` | POST `/api/v1/admin/workspaces/{id}/owner-transfers` | `admin.workspaces.transfer_owner` | SUPER_ADMIN | `/workspaces/[workspaceRef]/transfer` | Implemented; contract-connected; shared local checks | Not Live-verified |
 | `platformAdminManagement_post_workspaces__id_reactivate` | POST `/api/v1/admin/workspaces/{id}/reactivate` | `admin.workspaces.reactivate` | SUPER_ADMIN | `/workspaces/[workspaceRef]` | Implemented; contract-connected; shared local checks | Not Live-verified |
 | `platformAdminManagement_post_workspaces__id_suspend` | POST `/api/v1/admin/workspaces/{id}/suspend` | `admin.workspaces.suspend` | SUPER_ADMIN | `/workspaces/[workspaceRef]` | Implemented; contract-connected; shared local checks | Not Live-verified |
-| `platformAdminManagement_get_workspaces_retention_policies` | GET `/api/v1/admin/workspaces/retention-policies` | `admin.workspaces.create` | SUPER_ADMIN | `/workspaces/new` | Implemented; contract-connected; shared local checks | Not Live-verified |
+| `platformAdminManagement_get_workspaces_retention_policies` | GET `/api/v1/admin/workspaces/retention-policies` | `admin.workspaces.create` | SUPER_ADMIN | `/workspaces/new`, `/privacy/policies` | Implemented; contract-connected; shared local checks | Not Live-verified |
 
 ## Intentionally unsupported prototype controls
 

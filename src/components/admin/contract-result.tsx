@@ -34,6 +34,8 @@ const MONEY =
 
 export function ServerValue({ value, name = '', currency }: { value: unknown; name?: string; currency?: string }) {
   const { t, n, lang } = useI18n();
+  // A null catalog reference is a record filed with legacy free text, not missing data.
+  if (value === null && (name === 'categoryId' || name === 'reasonId')) return <Tag label="Legacy text only" />;
   if (value === null || value === undefined) return <Tag label="UNKNOWN" tone="warn" />;
   if (typeof value === 'boolean') return <Tag label={value ? 'Yes' : 'No'} />;
   if (typeof value === 'number') return <Ltr>{n(value)}</Ltr>;
@@ -47,7 +49,13 @@ export function ServerValue({ value, name = '', currency }: { value: unknown; na
           raw
           label={contractLabel(value, lang)}
           tone={
-            value === 'UNKNOWN' || value === 'PARTIAL' || value === 'SUPPRESSED'
+            // Evidence that is pending or unavailable is not a malware verdict; it is only not downloadable.
+            value === 'UNKNOWN' ||
+            value === 'PARTIAL' ||
+            value === 'SUPPRESSED' ||
+            value === 'SCAN_PENDING' ||
+            value === 'PROCESSING' ||
+            value === 'UNAVAILABLE'
               ? 'warn'
               : value === 'FAILED' || value === 'DENIED'
                 ? 'dng'

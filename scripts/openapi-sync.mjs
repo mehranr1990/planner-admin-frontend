@@ -19,7 +19,7 @@ import openapiTS, { astToString } from 'openapi-typescript';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const backendRepo = resolve(root, process.env.OPENAPI_BACKEND_REPO ?? '../planner-backend');
-const ref = '7f8582224af97d713ae6c09183917f38ce1db48d';
+const ref = '6a4456d1410e94d97a06e2b47852f64051adf2cd';
 const gitArgs = ['-c', `safe.directory=${backendRepo.replaceAll('\\', '/')}`, '-C', backendRepo];
 
 function readSource() {
@@ -105,7 +105,7 @@ if (src) {
 const types = await generateTypes(JSON.parse(subset));
 const parsedSubset = JSON.parse(subset);
 if (parsedSubset['x-source'] !== `planner-backend@${ref}:docs/api/openapi.json`) throw new Error('Unexpected backend revision');
-if (Object.values(parsedSubset.paths).flatMap((path) => Object.values(path)).filter((op) => op.operationId).length !== 212) throw new Error('Unexpected Admin operation inventory');
+if (Object.values(parsedSubset.paths).flatMap((path) => Object.values(path)).filter((op) => op.operationId).length !== 218) throw new Error('Unexpected Admin operation inventory');
 const publicTypes = await generateTypes({ ...parsedSubset, paths: { '/api/v1/platform/maintenance': { get: parsedSubset['x-maintenance-status'] } } });
 
 if (check) {

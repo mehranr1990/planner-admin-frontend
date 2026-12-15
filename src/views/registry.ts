@@ -16,7 +16,7 @@ function mod(loader: Loader, map: Record<string, string>): Record<string, Page> 
     const ExistingPage = m[name] as ComponentType;
     return { default: function IntegratedPage() {
       const mode = useMode();
-      return mode === 'live' && SCREEN_BINDINGS[path] ? createElement(LiveScreen) : createElement(ExistingPage);
+      return mode === 'live' && SCREEN_BINDINGS[path] && !SCREEN_BINDINGS[path].dedicated ? createElement(LiveScreen) : createElement(ExistingPage);
     } };
   }));
   return out;
@@ -109,6 +109,10 @@ export const PAGES: Record<string, Page> = {
     '/moderation/[caseId]': 'ModerationCasePage',
     '/moderation/appeals': 'AppealsPage',
     '/moderation/policies': 'ModerationPoliciesPage',
+  }),
+  ...mod(() => import('./engagement-catalogs'), {
+    '/support/categories': 'SupportCategoriesScreen',
+    '/moderation/reasons': 'ModerationReasonsScreen',
   }),
   ...mod(process.env.NODE_ENV === 'production' ? () => import('./live-screen') : () => import('./commerce'), {
     '/plans': 'PlansPage',

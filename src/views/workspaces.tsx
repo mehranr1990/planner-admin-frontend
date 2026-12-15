@@ -107,9 +107,11 @@ export function WorkspaceNewPage() {
   const [desc, setDesc] = useState('');
   const [rpv, setRpv] = useState('');
   const policies = useAdminQuery(['retention-catalog', type], (signal) => tr.workspaces.retentionPolicies(type, { signal }), { enabled: tr.mode === 'live' });
+  // The catalog also carries the owner-approved Personal policy; only policies applicable to this Workspace type can be chosen.
+  const applicable = (policies.data?.items ?? []).filter((p) => (p.applicableContexts as string[]).includes(type));
   // Stable client ID → creation is idempotent across retries of the same intent.
   const [id] = useState(newUuid);
-  const ready = !!owner && title.trim().length >= 2 && /^[A-Za-z0-9._-]{1,80}$/.test(rpv) && (tr.mode === 'mock' || !!policies.data?.items.some((p) => p.version === rpv));
+  const ready = !!owner && title.trim().length >= 2 && /^[A-Za-z0-9._-]{1,80}$/.test(rpv) && (tr.mode === 'mock' || applicable.some((p) => p.version === rpv));
   const create = () =>
     flow({
       title: 'Create Workspace',
@@ -159,9 +161,9 @@ export function WorkspaceNewPage() {
               <Ta rows={2} value={desc} onValue={setDesc} maxLength={10000} />
             </Fld>
             <Fld label="Retention policy version" req help="Select an applicable provisioned retention policy. Policies are immutable and supplied by the server.">
-              {tr.mode === 'live' ? <Sel value={rpv} onValue={setRpv} opts={[[ '', 'Choose a value' ], ...(policies.data?.items ?? []).map((p): [string, string] => [p.version, p.version])]} /> : <Inp mono value={rpv} onValue={setRpv} maxLength={80} required />}
+              {tr.mode === 'live' ? <Sel value={rpv} onValue={setRpv} opts={[[ '', 'Choose a value' ], ...applicable.map((p): [string, string] => [p.version, p.version])]} /> : <Inp mono value={rpv} onValue={setRpv} maxLength={80} required />}
             </Fld>
-            {tr.mode === 'live' ? <PageState q={policies}>{(data) => data.items.length ? null : <Box tone="warning">{t('No applicable retention policy is provisioned. Workspace creation requires operator provisioning.')}</Box>}</PageState> : null}
+            {tr.mode === 'live' ? <PageState q={policies}>{() => applicable.length ? null : <Box tone="warning">{t('No applicable retention policy is provisioned. Workspace creation requires operator provisioning.')}</Box>}</PageState> : null}
             <Fld label="Visibility" help="Only allowlisted options are offered.">
               <Sel opts={[['private', 'Private (invite only)']]} value="private" disabled />
             </Fld>

@@ -69,7 +69,7 @@ afterEach(() => {
 
 describe('published contract coverage and presentation', () => {
   it('binds all approved business workflows and never invents a path', () => {
-    expect(OPERATIONS).toHaveLength(212);
+    expect(OPERATIONS).toHaveLength(218);
     const wired = new Set(
       Object.values(SCREEN_BINDINGS).flatMap((binding) => {
         const ops = screenOperations(binding);

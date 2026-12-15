@@ -10,6 +10,7 @@ import { GoBtn, usePage } from '@/components/admin/page';
 import { Bar, Box, Checklist, IdCopy, Kpis, Kv, Ltr, PCard, Person, St, Tag, Time, Timeline } from '@/components/admin/primitives';
 import { DTable, Table } from '@/components/admin/table';
 import { useI18n } from '@/core/prefs';
+import { PersonalRetentionPolicyCard } from './personal-retention';
 import { PBtn, PolicyEditor, ProvPage, useFilteredRows, useProvAction, useProvFlow, type PolicyVersion } from './prov';
 
 interface Prq {
@@ -300,6 +301,8 @@ export function PrivacyPoliciesPage() {
   return (
     <ProvPage<{ rows: PolicyRow[]; versions: PolicyVersion[] }> fixture="privacy.policies">
       {({ rows, versions }) => (
+        <>
+        <PersonalRetentionPolicyCard />
         <PolicyEditor
           name="Retention policy"
           op="privacy.policy"
@@ -324,6 +327,7 @@ export function PrivacyPoliciesPage() {
           }
           impact={<Kv pairs={[['Accounts entering purge sooner', <Ltr key="a">{n(0)}</Ltr>], ['Tickets to anonymize on effective date', <Ltr key="t">{n(1204)}</Ltr>]]} />}
         />
+        </>
       )}
     </ProvPage>
   );

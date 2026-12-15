@@ -46,7 +46,8 @@ export function integrationData() {
     if (path === 'users') return ['/users', '/security/sessions', '/workspaces/new'];
     if (path === 'users/{id}/memberships') return ['/users/[userId]', '/memberships'];
     if (path.startsWith('users/{id}')) return ['/users/[userId]'];
-    if (path === 'workspaces/retention-policies' || (path === 'workspaces' && op.method === 'POST')) return ['/workspaces/new'];
+    if (path === 'workspaces/retention-policies') return ['/workspaces/new', '/privacy/policies'];
+    if (path === 'workspaces' && op.method === 'POST') return ['/workspaces/new'];
     if (path === 'workspaces') return ['/workspaces', '/memberships'];
     if (path.includes('/invitations')) return ['/workspaces/[workspaceRef]/invitations', '/memberships/invitations'];
     if (path.includes('/memberships'))

@@ -43,7 +43,8 @@ export interface AdminTransport {
   };
 
   workspaces: {
-    retentionPolicies(context: 'TEAM' | 'COMPANY', r?: T.ReadOptions): Promise<T.RetentionCatalog>;
+    /** PERSONAL returns the owner-approved Personal policy (read-only); it is never a creatable type. */
+    retentionPolicies(context: 'TEAM' | 'COMPANY' | 'PERSONAL', r?: T.ReadOptions): Promise<T.RetentionCatalog>;
     list(q: T.WorkspaceListQuery, r?: T.ReadOptions): Promise<T.WorkspacePage>;
     get(id: string, r?: T.ReadOptions): Promise<T.AdminWorkspace>;
     create(b: T.WorkspaceCreateBody, o?: T.MutationOptions): Promise<T.AdminWorkspace>;
@@ -58,6 +59,17 @@ export interface AdminTransport {
     invitations(id: string, q: T.InvitationListQuery, r?: T.ReadOptions): Promise<T.InvitationPage>;
     cancelInvitation(id: string, b: T.InvitationActionBody, o?: T.MutationOptions): Promise<T.ScopeMutationResult>;
     resendInvitation(id: string, b: T.InvitationActionBody, o?: T.MutationOptions): Promise<T.ScopeMutationResult>;
+  };
+
+  /** Support category and moderation reason catalogs. No DELETE exists: retire with enabled/archived. */
+  catalogs: {
+    supportQueues(r?: T.ReadOptions): Promise<T.SupportQueueList>;
+    supportCategories(q: T.SupportCategoryQuery, r?: T.ReadOptions): Promise<T.SupportCategoryPage>;
+    createSupportCategory(b: T.SupportCategoryCreateBody, o: T.MutationOptions): Promise<T.SupportCategory>;
+    updateSupportCategory(id: string, b: T.SupportCategoryPatchBody, o: T.MutationOptions): Promise<T.SupportCategory>;
+    moderationReasons(q: T.ModerationReasonQuery, r?: T.ReadOptions): Promise<T.ModerationReasonPage>;
+    createModerationReason(b: T.ModerationReasonCreateBody, o: T.MutationOptions): Promise<T.ModerationReason>;
+    updateModerationReason(id: string, b: T.ModerationReasonPatchBody, o: T.MutationOptions): Promise<T.ModerationReason>;
   };
 
   /**
